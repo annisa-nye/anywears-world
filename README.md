@@ -307,3 +307,36 @@ More than a website for a fashion archive, it is a continuing experiment in **be
 Melbourne, Australia → Berlin, Germany.
 
 *An ongoing collection.*
+
+## Digital market pages
+
+Each QR code links directly to its seller. Use `/pay` for Anywears and `/market/vivian` for Vivian. Both routes have `noindex` metadata.
+
+Use `.env.example` to configure `.env.local` or the hosting environment before building. Supply both `MARKET_<SELLER>_PAY_ID` and `MARKET_<SELLER>_RECIPIENT` for a seller accepting payment (`ANYWEARS` or `VIVIAN`). If either value is missing or blank, the card directs customers to ask the seller. Configured payment details are public on that seller’s page. Keep environment files and generated builds with payment details out of Git.
+
+Anywears uses the site’s existing Depop, Vinted, home and email destinations. The template lists optional HTTPS URL overrides. The review counts in the Anywears Depop and Vinted rows are maintained in `lib/market/sellers.ts`. Unconfigured Vivian links are omitted. Set `MARKET_VIVIAN_POWERED_BY_ANYWEARS=true` to add the attribution link.
+
+Add guests in `lib/market/sellers.ts` using the URL slug as the unique key (for example, `another-seller` for `/market/another-seller`). Set `permanent: false`, choose an active status and define the seller’s own theme and environment-variable names. Optional logo, tagline, description, links, email and shop statistics can be added there without editing the page template. To retire a guest, set `active: false` in its configuration or remove the entry. Vivian can also be retired by setting `MARKET_VIVIAN_ACTIVE=false`. Rebuild and replace the running deployment after changing configuration. Keep the active flags the same in the build and running environments. Retired routes and unrecognised slugs return 404. The permanent Anywears page stays available.
+
+The payment card uses a native disclosure so details can be opened with touch or keyboard even before JavaScript loads. JavaScript enables clipboard copying, with selectable PayID text for manual copying.
+
+### Browser checks
+
+Run the exported function in `tests/market.browser.mjs` with a Playwright page against a local production server on port 3131. In a clean local environment, build the active fixture with a test-only PayID and leave the Vivian payment fields blank.
+
+```sh
+MARKET_ANYWEARS_PAY_ID=test@example.invalid MARKET_ANYWEARS_RECIPIENT="Test recipient" \
+  MARKET_VIVIAN_ACTIVE=true \
+  MARKET_VIVIAN_WEBSITE_URL=https://example.invalid/ \
+  MARKET_VIVIAN_POWERED_BY_ANYWEARS=true npm run build
+npm run start -- --hostname 127.0.0.1 --port 3131
+```
+
+For the inactive fixture, stop the local server, build and restart it with the configuration below. Run the same browser check with `{ guestActive: false }` as the second argument.
+
+```sh
+MARKET_ANYWEARS_PAY_ID=test@example.invalid MARKET_ANYWEARS_RECIPIENT="Test recipient" \
+  MARKET_VIVIAN_ACTIVE=false \
+  MARKET_VIVIAN_PAY_ID=inactive@example.invalid MARKET_VIVIAN_RECIPIENT="Inactive recipient" npm run build
+MARKET_VIVIAN_ACTIVE=false npm run start -- --hostname 127.0.0.1 --port 3131
+```
