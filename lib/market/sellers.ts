@@ -8,11 +8,40 @@ function httpsUrl(value?: string) {
   return url.protocol === "https:" ? url.href : undefined;
 }
 
-function configuredLinks(entries: { name: string; url?: string }[]): MarketLink[] {
-  return entries.flatMap(({ name, url }) => {
-    const href = httpsUrl(url);
-    return href ? [{ name, href }] : [];
-  });
+const guestTheme: SellerConfig["theme"] = {
+  background: "#F8F7F4",
+  primary: "#242424",
+  accent: "#F8F7F4",
+  text: "#242424",
+  wordmark: "sans",
+  wordmarkSize: "compact",
+};
+
+const guestPayment = {
+  method: "PayID",
+  label: "Market",
+  headline: "found a keeper?",
+} as const;
+
+function guestSocialLinks(username: string, depopReviews: number, instagramUsername = username): MarketLink[] {
+  return [
+    {
+      name: "Depop",
+      href: `https://www.depop.com/${username}/`,
+      descriptor: `@${username}`,
+      reviews: { rating: 5, count: depopReviews },
+    },
+    {
+      name: "Instagram",
+      href: `https://www.instagram.com/${instagramUsername}/`,
+      descriptor: `@${instagramUsername}`,
+    },
+    {
+      name: "TikTok",
+      href: `https://www.tiktok.com/@${username}`,
+      descriptor: `@${username}`,
+    },
+  ];
 }
 
 const anywearsShops = shops.map(({ name, href, username }) => ({
@@ -41,8 +70,6 @@ export const sellers = {
       payIdEnv: "MARKET_ANYWEARS_PAY_ID",
       recipientEnv: "MARKET_ANYWEARS_RECIPIENT",
       headline: "found a keeper?",
-      thankYou: "good taste, by the way.",
-      thankYouSignature: "— annisa",
     },
     links: [
       ...anywearsShops,
@@ -53,31 +80,30 @@ export const sellers = {
     permanent: true,
   },
   vivian: {
-    name: "Vivian",
-    theme: {
-      background: "#f8f1e9",
-      primary: "#43273e",
-      accent: "#f5dee9",
-      text: "#30252c",
-      wordmark: "serif",
-    },
+    name: "Archival Loves",
+    location: "Melbourne",
+    theme: guestTheme,
     payment: {
-      method: "PayID",
+      ...guestPayment,
       payIdEnv: "MARKET_VIVIAN_PAY_ID",
       recipientEnv: "MARKET_VIVIAN_RECIPIENT",
-      headline: "Pay Vivian",
-      thankYou: "Thank you for shopping with me. — Vivian",
     },
-    links: configuredLinks([
-      { name: "Depop", url: process.env.MARKET_VIVIAN_DEPOP_URL },
-      { name: "Vinted", url: process.env.MARKET_VIVIAN_VINTED_URL },
-      { name: "Instagram", url: process.env.MARKET_VIVIAN_INSTAGRAM_URL },
-      { name: "TikTok", url: process.env.MARKET_VIVIAN_TIKTOK_URL },
-      { name: "Website", url: process.env.MARKET_VIVIAN_WEBSITE_URL },
-    ]),
+    links: guestSocialLinks("archivalloves", 267),
     active: (process.env.MARKET_VIVIAN_ACTIVE ?? "true").trim().toLowerCase() === "true",
     permanent: false,
-    poweredByAnywears: process.env.MARKET_VIVIAN_POWERED_BY_ANYWEARS === "true",
+  },
+  natasha: {
+    name: "Affluence Archive",
+    location: "Melbourne",
+    theme: guestTheme,
+    payment: {
+      ...guestPayment,
+      payIdEnv: "MARKET_NATASHA_PAY_ID",
+      recipientEnv: "MARKET_NATASHA_RECIPIENT",
+    },
+    links: guestSocialLinks("affluencearchive", 236, "affluencearchive.shop"),
+    active: (process.env.MARKET_NATASHA_ACTIVE ?? "true").trim().toLowerCase() === "true",
+    permanent: false,
   },
 } satisfies Record<string, SellerConfig>;
 

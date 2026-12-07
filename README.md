@@ -310,33 +310,23 @@ Melbourne, Australia → Berlin, Germany.
 
 ## Digital market pages
 
-Each QR code links directly to its seller. Use `/pay` for Anywears and `/market/vivian` for Vivian. Both routes have `noindex` metadata.
+Each QR code links directly to its seller. Use `/pay` for Anywears, `/market/vivian` for Archival Loves and `/market/natasha` for Affluence Archive. All three routes have `noindex` metadata. Guests should approve their layout and payment information before deployment.
 
-Use `.env.example` to configure `.env.local` or the hosting environment before building. Supply both `MARKET_<SELLER>_PAY_ID` and `MARKET_<SELLER>_RECIPIENT` for a seller accepting payment (`ANYWEARS` or `VIVIAN`). If either value is missing or blank, the card directs customers to ask the seller. Configured payment details are public on that seller’s page. Keep environment files and generated builds with payment details out of Git.
+Use `.env.example` to configure `.env.local` or the hosting environment. Set both `MARKET_<SELLER>_PAY_ID` and `MARKET_<SELLER>_RECIPIENT` for each seller (`ANYWEARS`, `VIVIAN`, `NATASHA`). Keep PayIDs as strings to preserve leading zeroes. If either value is missing, the card directs customers to ask the seller. Active payment details are public on the corresponding route. Keep environment files and local build artifacts out of Git.
 
-Anywears uses the site’s existing Depop, Vinted, home and email destinations. The template lists optional HTTPS URL overrides. The review counts in the Anywears Depop and Vinted rows are maintained in `lib/market/sellers.ts`. Unconfigured Vivian links are omitted. Set `MARKET_VIVIAN_POWERED_BY_ANYWEARS=true` to add the attribution link.
+Shop names, neutral guest styling, logos, card copy, social handles and review counts are maintained in `lib/market/sellers.ts`. The environment template lists optional HTTPS overrides for the permanent Anywears links. Add a guest by using their URL slug as a unique configuration key and specifying their own payment environment-variable names.
 
-Add guests in `lib/market/sellers.ts` using the URL slug as the unique key (for example, `another-seller` for `/market/another-seller`). Set `permanent: false`, choose an active status and define the seller’s own theme and environment-variable names. Optional logo, tagline, description, links, email and shop statistics can be added there without editing the page template. To retire a guest, set `active: false` in its configuration or remove the entry. Vivian can also be retired by setting `MARKET_VIVIAN_ACTIVE=false`. Rebuild and replace the running deployment after changing configuration. Keep the active flags the same in the build and running environments. Retired routes and unrecognised slugs return 404. The permanent Anywears page stays available.
-
-The payment card uses a native disclosure so details can be opened with touch or keyboard even before JavaScript loads. JavaScript enables clipboard copying, with selectable PayID text for manual copying.
+To retire a guest, set their production active flag to `false` (`MARKET_VIVIAN_ACTIVE` or `MARKET_NATASHA_ACTIVE`) and deploy the new configuration. Keep the active flags consistent at build and runtime. The guest routes check the flag before serving a response, including for prerendered routes. Guest PayIDs render at request time and guest responses use `Cache-Control: private, no-store`. Unknown and inactive slugs return 404.
 
 ### Browser checks
 
-Run the exported function in `tests/market.browser.mjs` with a Playwright page against a local production server on port 3131. In a clean local environment, build the active fixture with a test-only PayID and leave the Vivian payment fields blank.
+Run the exported function in `tests/market.browser.mjs` with a Playwright page against a local production server on port 3131. In a clean test checkout with no `.env.local`, build and start the active fixture.
 
 ```sh
-MARKET_ANYWEARS_PAY_ID=test@example.invalid MARKET_ANYWEARS_RECIPIENT="Test recipient" \
-  MARKET_VIVIAN_ACTIVE=true \
-  MARKET_VIVIAN_WEBSITE_URL=https://example.invalid/ \
-  MARKET_VIVIAN_POWERED_BY_ANYWEARS=true npm run build
-npm run start -- --hostname 127.0.0.1 --port 3131
+MARKET_ANYWEARS_PAY_ID=test@example.invalid MARKET_ANYWEARS_RECIPIENT="Test recipient" npm run build
+MARKET_VIVIAN_PAY_ID=0000000001 MARKET_VIVIAN_RECIPIENT="Vivian fixture recipient" \
+  MARKET_NATASHA_PAY_ID=0000000002 MARKET_NATASHA_RECIPIENT="Natasha fixture recipient" \
+  npm run start -- --hostname 127.0.0.1 --port 3131
 ```
 
-For the inactive fixture, stop the local server, build and restart it with the configuration below. Run the same browser check with `{ guestActive: false }` as the second argument.
-
-```sh
-MARKET_ANYWEARS_PAY_ID=test@example.invalid MARKET_ANYWEARS_RECIPIENT="Test recipient" \
-  MARKET_VIVIAN_ACTIVE=false \
-  MARKET_VIVIAN_PAY_ID=inactive@example.invalid MARKET_VIVIAN_RECIPIENT="Inactive recipient" npm run build
-MARKET_VIVIAN_ACTIVE=false npm run start -- --hostname 127.0.0.1 --port 3131
-```
+To check missing configuration, omit a guest payment variable when starting the server and pass `{ guests: { vivian: "missing" } }` (or use `natasha`) to the browser check. To test the lifecycle guard against an existing build, restart the same build with the guest's active flag set to `false` and pass `"inactive"` for that guest.

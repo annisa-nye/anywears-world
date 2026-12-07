@@ -1,6 +1,7 @@
-import type { ComponentType, CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import type { MarketLink, SellerConfig, SellerTheme } from "@/lib/market/types";
+import EditorialDirectory from "./EditorialDirectory";
 import PaymentCard from "./PaymentCard";
 
 const wordmarks: Record<SellerTheme["wordmark"], string> = {
@@ -9,30 +10,7 @@ const wordmarks: Record<SellerTheme["wordmark"], string> = {
   mono: "font-mono font-medium tracking-[-0.07em]",
 };
 
-function SellerLinks({ links }: { links: MarketLink[] }) {
-  return (
-    <ul aria-label="Online links" className="mt-4 grid grid-cols-2 gap-x-5 border-t border-(--seller-primary)/35">
-      {links.map(({ name, href }) => (
-        <li key={name} className="border-b border-(--seller-primary)/35">
-          <a href={href} className="flex min-h-11 items-center justify-between gap-2 py-2 text-sm font-medium text-(--seller-primary) hover:underline focus-visible:outline-2">
-            {name}
-            <span aria-hidden="true">{href.startsWith("https:") ? "↗" : "→"}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-export default function SellerPage({
-  seller,
-  LinkDirectory = SellerLinks,
-  compact = false,
-}: {
-  seller: SellerConfig;
-  LinkDirectory?: ComponentType<{ links: MarketLink[] }>;
-  compact?: boolean;
-}) {
+export default function SellerPage({ seller }: { seller: SellerConfig }) {
   const { theme, shopStats } = seller;
   const colors = {
     "--seller-background": theme.background,
@@ -40,12 +18,15 @@ export default function SellerPage({
     "--seller-accent": theme.accent,
     "--seller-text": theme.text,
   } as CSSProperties;
+  const wordmarkSize = theme.wordmarkSize === "compact"
+    ? "text-[clamp(2.75rem,11vw,5rem)] text-balance"
+    : "text-[clamp(3.25rem,16vw,6rem)]";
   const links: MarketLink[] = [...(seller.links ?? [])];
   if (seller.email) links.push({ name: "Email", href: `mailto:${seller.email}` });
 
   return (
     <main
-      className={`seller-page min-h-dvh bg-(--seller-background) text-(--seller-text) ${compact ? "seller-page--compact" : ""}`}
+      className="seller-page min-h-dvh bg-(--seller-background) text-(--seller-text)"
       style={colors}
     >
       <div className="mx-auto w-full max-w-[32rem]">
@@ -56,7 +37,7 @@ export default function SellerPage({
             </p>
           )}
           <div className="mt-3 flex items-center justify-between gap-2">
-            <h1 className={`min-w-0 text-[clamp(3.25rem,16vw,6rem)] leading-[0.95] wrap-break-word text-(--seller-primary) ${wordmarks[theme.wordmark]} ${theme.lowercase ? "lowercase" : ""}`}>
+            <h1 className={`min-w-0 ${wordmarkSize} leading-[0.95] wrap-break-word text-(--seller-primary) ${wordmarks[theme.wordmark]} ${theme.lowercase ? "lowercase" : ""}`}>
               {seller.name}
             </h1>
             {seller.logo && (
@@ -73,7 +54,7 @@ export default function SellerPage({
           {seller.description && <p className="mt-2 max-w-prose text-sm">{seller.description}</p>}
         </header>
 
-        <div className={compact ? "mt-4.5 sm:mt-8" : "mt-6 sm:mt-8"}>
+        <div className="mt-4.5 sm:mt-8">
           <PaymentCard seller={seller} />
         </div>
 
@@ -91,7 +72,7 @@ export default function SellerPage({
           </a>
         )}
 
-        {links.length > 0 && <LinkDirectory links={links} />}
+        {links.length > 0 && <EditorialDirectory links={links} guest={!seller.permanent} />}
 
         {seller.poweredByAnywears && (
           <a

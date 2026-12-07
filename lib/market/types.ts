@@ -11,6 +11,7 @@ export type SellerTheme = {
   accent: string;
   text: string;
   wordmark: "sans" | "serif" | "mono";
+  wordmarkSize?: "compact";
   lowercase?: boolean;
 };
 
@@ -23,10 +24,11 @@ export type SellerConfig = {
   theme: SellerTheme;
   payment: {
     method: "PayID";
+    label?: string;
     payIdEnv: string;
     recipientEnv: string;
     headline: string;
-    thankYou: string;
+    thankYou?: string;
     thankYouSignature?: string;
   };
   links?: MarketLink[];

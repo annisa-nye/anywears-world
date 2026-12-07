@@ -1,4 +1,27 @@
 const origin = "http://127.0.0.1:3131";
+const guestFixtures = {
+  vivian: {
+    name: "Archival Loves",
+    payId: "0000000001",
+    recipient: "Vivian fixture recipient",
+    handle: "archivalloves",
+    instagram: "archivalloves",
+    reviews: 267,
+  },
+  natasha: {
+    name: "Affluence Archive",
+    payId: "0000000002",
+    recipient: "Natasha fixture recipient",
+    handle: "affluencearchive",
+    instagram: "affluencearchive.shop",
+    reviews: 236,
+  },
+};
+const paymentFixtures = [
+  "test@example.invalid",
+  "Test recipient",
+  ...Object.values(guestFixtures).flatMap(({ payId, recipient }) => [payId, recipient]),
+];
 
 function check(condition, message) {
   if (!condition) throw new Error(message);
@@ -19,11 +42,11 @@ async function checkMissingRoute(page, path) {
   const html = await response.text();
   const flightResponse = await page.request.get(origin + path, { headers: { RSC: "1" } });
   for (const body of [html, await flightResponse.text()]) {
-    check(!/inactive@example\.invalid|Inactive recipient|test@example\.invalid|Test recipient/.test(body), `${path} served payment details`);
+    check(paymentFixtures.every((value) => !body.includes(value)), `${path} served payment details`);
   }
 }
 
-async function checkLayout(page, path, name) {
+async function checkLayout(page, path, name, paymentText) {
   for (const [width, height] of [[375, 667], [390, 844], [393, 852], [430, 932]]) {
     await page.setViewportSize({ width, height });
     await checkPaymentPage(page, path, name);
@@ -34,10 +57,10 @@ async function checkLayout(page, path, name) {
 
     const links = await page.getByRole("list", { name: "Online links" }).boundingBox();
     check(links && links.y + links.height <= height, `${path} links do not fit at ${width}px`);
-    if (path === "/pay") {
+    {
       const card = await page.locator("details").boundingBox();
       const rows = await page.getByRole("list", { name: "Online links" }).locator("li > :is(a, button)").all();
-      check(rows.length === 4, "The Anywears directory should have four rows");
+      check(rows.length === (path === "/pay" ? 4 : 3), `${path} has an unexpected number of rows`);
       for (const row of rows) {
         const rowBounds = await row.boundingBox();
         check(rowBounds.height >= 44 && rowBounds.x === card.x && rowBounds.width === card.width, `Link row did not meet size requirements at ${width}px`);
@@ -46,13 +69,67 @@ async function checkLayout(page, path, name) {
     check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${path} overflows at ${width}px`);
 
     await summary.click();
-    await page.getByText(path === "/pay" ? "Test recipient" : "Please ask your seller for payment details.").waitFor();
+    await page.getByText(paymentText, { exact: true }).waitFor();
     check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${path} expanded content overflows at ${width}px`);
     await summary.click();
   }
 }
 
-export default async function checkMarket(page, { guestActive = true } = {}) {
+async function checkGuest(page, slug, state) {
+  const path = `/market/${slug}`;
+  if (state === "inactive") {
+    await checkMissingRoute(page, path);
+    const result = await page.request.get(origin + path, { headers: { RSC: "1" } });
+    check(result.status() === 404, `${path} did not block the RSC request`);
+    return;
+  }
+
+  const { name, payId, recipient, handle, instagram, reviews } = guestFixtures[slug];
+  const paymentText = state === "active" ? recipient : "Please ask your seller for payment details.";
+  await checkLayout(page, path, name, paymentText);
+  await page.getByText("Melbourne", { exact: true }).waitFor();
+  check((await page.locator("summary").textContent()).includes("Market / PayID"), `${path} uses the wrong payment card label`);
+
+  const directory = page.getByRole("list", { name: "Online links" });
+  const links = {
+    [`Depop 5-star rating, ${reviews} reviews @${handle}`]: `https://www.depop.com/${handle}/`,
+    [`Instagram @${instagram}`]: `https://www.instagram.com/${instagram}/`,
+    [`TikTok @${handle}`]: `https://www.tiktok.com/@${handle}`,
+  };
+  for (const [label, href] of Object.entries(links)) {
+    const link = directory.getByRole("link", { name: label, exact: true });
+    check(await link.getAttribute("href") === href, `${path} has a mismatched social handle or URL`);
+  }
+  check(await directory.locator("svg").count() === 5, `${path} should have five star icons`);
+
+  const response = await page.request.get(origin + path);
+  check(response.headers()["cache-control"]?.includes("no-store"), `${path} is cacheable`);
+  const html = await response.text();
+  const flightResponse = await page.request.get(origin + path, { headers: { RSC: "1" } });
+  const permitted = state === "active" ? [payId, recipient] : [];
+  for (const body of [html, await flightResponse.text()]) {
+    check(paymentFixtures.filter((value) => !permitted.includes(value)).every((value) => !body.includes(value)), `${path} served another seller's details or incomplete payment information`);
+  }
+
+  await page.locator("summary").click();
+  const copy = page.getByRole("button", { name: "Copy PayID" });
+  await page.getByText(paymentText, { exact: true }).waitFor();
+  if (state === "missing") {
+    check(await copy.count() === 0, `${path} exposed a copy control with incomplete details`);
+    return;
+  }
+
+  await page.getByText(payId, { exact: true }).waitFor();
+  await copy.click();
+  await page.getByRole("status").getByText(/copy it manually/).waitFor();
+  await page.evaluate(() => { window.marketClipboard.fail = false; });
+  await copy.click();
+  await page.getByRole("button", { name: "Copied", exact: true }).waitFor();
+  await page.getByRole("status").getByText("PayID copied to clipboard.", { exact: true }).waitFor();
+  check(await page.evaluate(() => window.marketClipboard.value) === payId, `${path} copied the wrong PayID`);
+}
+
+export default async function checkMarket(page, { guests = {} } = {}) {
   await page.addInitScript(() => {
     window.marketClipboard = { value: null, fail: true };
     Object.defineProperty(navigator, "clipboard", {
@@ -66,7 +143,7 @@ export default async function checkMarket(page, { guestActive = true } = {}) {
     });
   });
 
-  await checkLayout(page, "/pay", "Anywears");
+  await checkLayout(page, "/pay", "Anywears", "Test recipient");
   const directory = page.getByRole("list", { name: "Online links" });
   const links = {
     "Depop 5-star rating, 195 reviews @anywearshop": "https://www.depop.com/anywearshop/",
@@ -115,8 +192,7 @@ export default async function checkMarket(page, { guestActive = true } = {}) {
   await page.evaluate(() => { window.marketClipboard.fail = false; });
   await copy.click();
   await page.getByRole("button", { name: "Copied", exact: true }).waitFor();
-  await page.getByRole("status").getByText("good taste, by the way.", { exact: false }).waitFor();
-  await page.getByRole("status").getByText("— annisa", { exact: true }).waitFor();
+  await page.getByRole("status").getByText("PayID copied to clipboard.", { exact: true }).waitFor();
   await afterCopyHeading.waitFor();
   check((await afterCopyHeading.boundingBox()).height === headingBounds.height, "Directory heading changed height");
   check(await page.evaluate(() => window.marketClipboard.value) === "test@example.invalid", "Wrong PayID copied");
@@ -125,17 +201,8 @@ export default async function checkMarket(page, { guestActive = true } = {}) {
   await summary.click();
   await page.getByRole("button", { name: "Copied", exact: true }).waitFor();
 
-  if (guestActive) {
-    await checkLayout(page, "/market/vivian", "Vivian");
-    check(await directory.getByRole("link").count() === 1, "Unconfigured Vivian shop links appeared");
-    check(await directory.getByRole("link", { name: "Website" }).getAttribute("href") === "https://example.invalid/", "Configured Vivian link is missing");
-    check(await page.getByRole("link", { name: "Powered by Anywears" }).getAttribute("href") === "https://anywears.world", "Optional attribution is missing");
-    await summary.click();
-    await page.getByText("Please ask your seller for payment details.").waitFor();
-    check(await copy.count() === 0, "Missing payment configuration exposed a copy control");
-    check(await page.getByText("test@example.invalid", { exact: true }).count() === 0, "Anywears PayID appeared on Vivian's page");
-  } else {
-    await checkMissingRoute(page, "/market/vivian");
+  for (const slug of Object.keys(guestFixtures)) {
+    await checkGuest(page, slug, guests[slug] ?? "active");
   }
 
   for (const path of ["/market", "/market/unknown", "/market/anywears"]) {
@@ -149,5 +216,5 @@ export default async function checkMarket(page, { guestActive = true } = {}) {
   await page.getByRole("heading", { level: 1, name: "good things take time." }).waitFor();
   await page.getByRole("link", { name: /back to anywears/ }).waitFor();
 
-  return `Digital market browser checks passed (Vivian ${guestActive ? "active" : "inactive"})`;
+  return `Digital market browser checks passed (Vivian ${guests.vivian ?? "active"}, Natasha ${guests.natasha ?? "active"})`;
 }

@@ -10,7 +10,7 @@ export default function CopyPayId({
   signature,
 }: {
   id: string;
-  thankYou: string;
+  thankYou?: string;
   signature?: string;
 }) {
   const { copy, status } = useClipboard();
@@ -35,10 +35,12 @@ export default function CopyPayId({
         {copied && (
           <>
             <span className="sr-only">PayID copied to clipboard.</span>
-            <span className="market-reveal mt-2 block">
-              {thankYou}
-              {signature && <span className="mt-0.5 block">{signature}</span>}
-            </span>
+            {thankYou && (
+              <span className="market-reveal mt-2 block">
+                {thankYou}
+                {signature && <span className="mt-0.5 block">{signature}</span>}
+              </span>
+            )}
           </>
         )}
         {status === "failed" && (

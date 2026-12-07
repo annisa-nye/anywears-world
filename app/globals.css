@@ -49,12 +49,8 @@ body {
 .seller-page {
   padding: max(1.5rem, env(safe-area-inset-top))
     max(1.25rem, env(safe-area-inset-right))
-    max(1.5rem, env(safe-area-inset-bottom))
+    calc(0.875rem + env(safe-area-inset-bottom))
     max(1.25rem, env(safe-area-inset-left));
-}
-
-.seller-page--compact {
-  padding-bottom: calc(0.875rem + env(safe-area-inset-bottom));
 }
 
 .seller-payment-summary {
