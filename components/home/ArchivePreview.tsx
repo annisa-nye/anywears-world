@@ -107,9 +107,15 @@ export default function ArchivePreview() {
           className="
             mx-auto flex w-full
             max-w-[1100px]
-            shrink-0 justify-end pb-1
+            shrink-0 flex-wrap items-baseline justify-end gap-x-5 gap-y-2 pb-1
           "
         >
+          <Link
+            href="/intelligence/depop-2026"
+            className="border-b border-current pb-1 text-sm text-brand-blue hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
+          >
+            Anywears Intelligence ↗
+          </Link>
           <Link
             href="/archive"
             className="
