@@ -111,7 +111,7 @@ export default function ArchivePreview() {
           "
         >
           <Link
-            href="/intelligence/depop-2026"
+            href="/intelligence"
             className="border-b border-current pb-1 text-sm text-brand-blue hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
           >
             Anywears Intelligence ↗

@@ -1,0 +1,3154 @@
+{
+  "schema_version": 1,
+  "retrospective": {
+    "aggregate_months": [],
+    "totals": {
+      "status": "pending_approval",
+      "values": []
+    },
+    "monthly_sales": {
+      "status": "pending_approval",
+      "mode": null,
+      "values": []
+    },
+    "fashion_categories": {
+      "status": "pending_approval",
+      "values": []
+    },
+    "aesthetics": {
+      "status": "pending_approval",
+      "values": []
+    },
+    "google_trends": {
+      "status": "available",
+      "sales_comparison_status": "pending_approval",
+      "geography": "AU",
+      "normalisation": "within_query_batch_0_to_100",
+      "series": [
+        {
+          "term": "Y2K fashion",
+          "comparison_group": "batch-1",
+          "values": [
+            {
+              "month": "2026-01",
+              "interest": 2.483871,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-02",
+              "interest": 7.5,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-03",
+              "interest": 3.903226,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-04",
+              "interest": 4.9,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-05",
+              "interest": 4.580645,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-06",
+              "interest": 4.8,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-07",
+              "interest": 3.225806,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-08",
+              "interest": 5.548387,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-09",
+              "interest": 6.033333,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-10",
+              "interest": 3.645161,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-11",
+              "interest": 4.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            }
+          ]
+        },
+        {
+          "term": "Minimalist fashion",
+          "comparison_group": "batch-1",
+          "values": [
+            {
+              "month": "2026-01",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-02",
+              "interest": 4.5,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-03",
+              "interest": 0.677419,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-04",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-05",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-06",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-07",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-08",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-09",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-10",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-11",
+              "interest": null,
+              "sales_index": null,
+              "interest_status": "missing_or_partial",
+              "low_volume": true
+            }
+          ]
+        },
+        {
+          "term": "Quiet luxury",
+          "comparison_group": "batch-1",
+          "values": [
+            {
+              "month": "2026-01",
+              "interest": 0.967742,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-02",
+              "interest": 4.25,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-03",
+              "interest": 2.967742,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-04",
+              "interest": 4.233333,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-05",
+              "interest": 5.774194,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-06",
+              "interest": 4.033333,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-07",
+              "interest": 1.774194,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-08",
+              "interest": 17.387097,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-09",
+              "interest": 1.1,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-10",
+              "interest": 3.451613,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-11",
+              "interest": 1.066667,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            }
+          ]
+        },
+        {
+          "term": "Gorpcore",
+          "comparison_group": "batch-1",
+          "values": [
+            {
+              "month": "2026-01",
+              "interest": 0.677419,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-02",
+              "interest": 2.75,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-03",
+              "interest": 1.806452,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-04",
+              "interest": 2.066667,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-05",
+              "interest": 2.419355,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-06",
+              "interest": 1.2,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-07",
+              "interest": 2.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-08",
+              "interest": 1.677419,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-09",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-10",
+              "interest": 1.580645,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-11",
+              "interest": 0.433333,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            }
+          ]
+        },
+        {
+          "term": "Streetwear",
+          "comparison_group": "batch-1",
+          "values": [
+            {
+              "month": "2026-01",
+              "interest": 32.193548,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-02",
+              "interest": 70.5,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-03",
+              "interest": 36.612903,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-04",
+              "interest": 36.866667,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-05",
+              "interest": 36.903226,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-06",
+              "interest": 35.6,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-07",
+              "interest": 35.935484,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-08",
+              "interest": 32.354839,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-09",
+              "interest": 28.333333,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-10",
+              "interest": 27.774194,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-11",
+              "interest": 32.4,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            }
+          ]
+        },
+        {
+          "term": "Office siren",
+          "comparison_group": "batch-2",
+          "values": [
+            {
+              "month": "2026-01",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-02",
+              "interest": 0.5,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-03",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-04",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-05",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-06",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-07",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-08",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-09",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-10",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-11",
+              "interest": null,
+              "sales_index": null,
+              "interest_status": "missing_or_partial",
+              "low_volume": true
+            }
+          ]
+        },
+        {
+          "term": "Ballet flats",
+          "comparison_group": "batch-2",
+          "values": [
+            {
+              "month": "2026-01",
+              "interest": 32.258065,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-02",
+              "interest": 40.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-03",
+              "interest": 49.935484,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-04",
+              "interest": 59.3,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-05",
+              "interest": 60.645161,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-06",
+              "interest": 52.7,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-07",
+              "interest": 56.483871,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-08",
+              "interest": 64.677419,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-09",
+              "interest": 65.133333,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-10",
+              "interest": 62.225806,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-11",
+              "interest": 65.7,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            }
+          ]
+        },
+        {
+          "term": "Mary Jane shoes",
+          "comparison_group": "batch-2",
+          "values": [
+            {
+              "month": "2026-01",
+              "interest": 10.677419,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-02",
+              "interest": 7.25,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-03",
+              "interest": 8.774194,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-04",
+              "interest": 10.033333,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-05",
+              "interest": 9.806452,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-06",
+              "interest": 9.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-07",
+              "interest": 8.709677,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-08",
+              "interest": 9.451613,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-09",
+              "interest": 9.2,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-10",
+              "interest": 9.322581,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-11",
+              "interest": 10.466667,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            }
+          ]
+        },
+        {
+          "term": "Balletcore",
+          "comparison_group": "batch-2",
+          "values": [
+            {
+              "month": "2026-01",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-02",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-03",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-04",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-05",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-06",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-07",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-08",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-09",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-10",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            },
+            {
+              "month": "2026-11",
+              "interest": 0.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": true
+            }
+          ]
+        },
+        {
+          "term": "Loafers",
+          "comparison_group": "batch-2",
+          "values": [
+            {
+              "month": "2026-01",
+              "interest": 52.935484,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-02",
+              "interest": 69.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-03",
+              "interest": 78.806452,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-04",
+              "interest": 90.466667,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-05",
+              "interest": 90.322581,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-06",
+              "interest": 77.233333,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-07",
+              "interest": 68.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-08",
+              "interest": 65.451613,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-09",
+              "interest": 66.233333,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-10",
+              "interest": 59.935484,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-11",
+              "interest": 66.133333,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            }
+          ]
+        },
+        {
+          "term": "Midi skirt",
+          "comparison_group": "batch-3",
+          "values": [
+            {
+              "month": "2026-01",
+              "interest": 53.290323,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-02",
+              "interest": 61.75,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-03",
+              "interest": 57.612903,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-04",
+              "interest": 59.866667,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-05",
+              "interest": 58.741935,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-06",
+              "interest": 58.966667,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-07",
+              "interest": 57.032258,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-08",
+              "interest": 60.483871,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-09",
+              "interest": 71.3,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-10",
+              "interest": 78.451613,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-11",
+              "interest": 83.3,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            }
+          ]
+        },
+        {
+          "term": "Leather boots",
+          "comparison_group": "batch-3",
+          "values": [
+            {
+              "month": "2026-01",
+              "interest": 32.903226,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-02",
+              "interest": 57.75,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-03",
+              "interest": 52.387097,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-04",
+              "interest": 69.4,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-05",
+              "interest": 81.193548,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-06",
+              "interest": 80.033333,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-07",
+              "interest": 67.225806,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-08",
+              "interest": 55.032258,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-09",
+              "interest": 38.566667,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-10",
+              "interest": 40.032258,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-11",
+              "interest": 40.733333,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            }
+          ]
+        },
+        {
+          "term": "Capri pants",
+          "comparison_group": "batch-3",
+          "values": [
+            {
+              "month": "2026-01",
+              "interest": 10.225806,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-02",
+              "interest": 13.5,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-03",
+              "interest": 12.129032,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-04",
+              "interest": 14.1,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-05",
+              "interest": 15.774194,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-06",
+              "interest": 16.866667,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-07",
+              "interest": 18.516129,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-08",
+              "interest": 20.677419,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-09",
+              "interest": 26.2,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-10",
+              "interest": 23.903226,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-11",
+              "interest": 23.0,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            }
+          ]
+        },
+        {
+          "term": "The North Face",
+          "comparison_group": "batch-3",
+          "values": [
+            {
+              "month": "2026-01",
+              "interest": 39.612903,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-02",
+              "interest": 44.25,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-03",
+              "interest": 40.806452,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-04",
+              "interest": 53.333333,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-05",
+              "interest": 57.16129,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-06",
+              "interest": 61.9,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-07",
+              "interest": 61.612903,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-08",
+              "interest": 46.741935,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-09",
+              "interest": 33.533333,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-10",
+              "interest": 29.967742,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-11",
+              "interest": 42.633333,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            }
+          ]
+        },
+        {
+          "term": "Arc'teryx",
+          "comparison_group": "batch-3",
+          "values": [
+            {
+              "month": "2026-01",
+              "interest": 10.516129,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-02",
+              "interest": 8.5,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-03",
+              "interest": 9.741935,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-04",
+              "interest": 10.733333,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-05",
+              "interest": 10.548387,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-06",
+              "interest": 12.233333,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-07",
+              "interest": 9.451613,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-08",
+              "interest": 7.645161,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-09",
+              "interest": 5.233333,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-10",
+              "interest": 7.806452,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            },
+            {
+              "month": "2026-11",
+              "interest": 8.233333,
+              "sales_index": null,
+              "interest_status": "available",
+              "low_volume": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "fashion_radar": {
+    "status": "available",
+    "latest_collection_at": "2026-12-09T01:14:39.506000+00:00",
+    "snapshot_month": "2026-12",
+    "geographic_coverage": "unverified",
+    "domains": [
+      {
+        "domain": "com.au",
+        "observed_listing_count": 288,
+        "relevant_listing_count": 195
+      },
+      {
+        "domain": "de",
+        "observed_listing_count": 288,
+        "relevant_listing_count": 161
+      }
+    ],
+    "searches": [
+      {
+        "domain": "com.au",
+        "keyword": "Prada Sport",
+        "status": "partial",
+        "raw_listing_count": 96,
+        "relevant_listing_count": 86,
+        "relevance_counts": {
+          "relevant": 86,
+          "related": 10,
+          "irrelevant": 0,
+          "uncertain": 0
+        },
+        "prices": [
+          {
+            "currency": "AUD",
+            "observations": 86,
+            "q1_cents": 12017,
+            "median_cents": 19527,
+            "q3_cents": 27538
+          }
+        ],
+        "favourites": {
+          "listings_with_count": 86,
+          "total": 5049,
+          "median": 36.5
+        },
+        "placement": {
+          "organic": {
+            "listings": 86,
+            "listings_with_count": 86,
+            "total": 5049,
+            "median": 36.5
+          },
+          "promoted": {
+            "listings": 0,
+            "listings_with_count": 0,
+            "total": null,
+            "median": null
+          },
+          "mixed": {
+            "listings": 0,
+            "listings_with_count": 0,
+            "total": null,
+            "median": null
+          },
+          "unknown": {
+            "listings": 0,
+            "listings_with_count": 0,
+            "total": null,
+            "median": null
+          }
+        },
+        "warnings": [
+          "additional_results_not_collected",
+          "provider_coverage_incomplete",
+          "provider_reported_partial",
+          "results_excluded_by_relevance",
+          "search_results_capped"
+        ]
+      },
+      {
+        "domain": "com.au",
+        "keyword": "Miu Miu",
+        "status": "not_collected",
+        "raw_listing_count": null,
+        "relevant_listing_count": null,
+        "relevance_counts": null,
+        "prices": [],
+        "favourites": null,
+        "placement": null,
+        "warnings": []
+      },
+      {
+        "domain": "com.au",
+        "keyword": "Gucci monogram",
+        "status": "not_collected",
+        "raw_listing_count": null,
+        "relevant_listing_count": null,
+        "relevance_counts": null,
+        "prices": [],
+        "favourites": null,
+        "placement": null,
+        "warnings": []
+      },
+      {
+        "domain": "com.au",
+        "keyword": "Jean Paul Gaultier",
+        "status": "not_collected",
+        "raw_listing_count": null,
+        "relevant_listing_count": null,
+        "relevance_counts": null,
+        "prices": [],
+        "favourites": null,
+        "placement": null,
+        "warnings": []
+      },
+      {
+        "domain": "com.au",
+        "keyword": "Issey Miyake",
+        "status": "not_collected",
+        "raw_listing_count": null,
+        "relevant_listing_count": null,
+        "relevance_counts": null,
+        "prices": [],
+        "favourites": null,
+        "placement": null,
+        "warnings": []
+      },
+      {
+        "domain": "com.au",
+        "keyword": "Paloma Wool",
+        "status": "partial",
+        "raw_listing_count": 96,
+        "relevant_listing_count": 90,
+        "relevance_counts": {
+          "relevant": 90,
+          "related": 1,
+          "irrelevant": 5,
+          "uncertain": 0
+        },
+        "prices": [
+          {
+            "currency": "AUD",
+            "observations": 90,
+            "q1_cents": 17024,
+            "median_cents": 19727,
+            "q3_cents": 26036
+          }
+        ],
+        "favourites": {
+          "listings_with_count": 90,
+          "total": 8416,
+          "median": 42.0
+        },
+        "placement": {
+          "organic": {
+            "listings": 89,
+            "listings_with_count": 89,
+            "total": 8358,
+            "median": 40
+          },
+          "promoted": {
+            "listings": 1,
+            "listings_with_count": 1,
+            "total": 58,
+            "median": 58
+          },
+          "mixed": {
+            "listings": 0,
+            "listings_with_count": 0,
+            "total": null,
+            "median": null
+          },
+          "unknown": {
+            "listings": 0,
+            "listings_with_count": 0,
+            "total": null,
+            "median": null
+          }
+        },
+        "warnings": [
+          "additional_results_not_collected",
+          "provider_coverage_incomplete",
+          "provider_reported_partial",
+          "results_excluded_by_relevance",
+          "search_results_capped"
+        ]
+      },
+      {
+        "domain": "com.au",
+        "keyword": "Cop Copine",
+        "status": "not_collected",
+        "raw_listing_count": null,
+        "relevant_listing_count": null,
+        "relevance_counts": null,
+        "prices": [],
+        "favourites": null,
+        "placement": null,
+        "warnings": []
+      },
+      {
+        "domain": "com.au",
+        "keyword": "Miss Sixty",
+        "status": "not_collected",
+        "raw_listing_count": null,
+        "relevant_listing_count": null,
+        "relevance_counts": null,
+        "prices": [],
+        "favourites": null,
+        "placement": null,
+        "warnings": []
+      },
+      {
+        "domain": "com.au",
+        "keyword": "Ganni",
+        "status": "not_collected",
+        "raw_listing_count": null,
+        "relevant_listing_count": null,
+        "relevance_counts": null,
+        "prices": [],
+        "favourites": null,
+        "placement": null,
+        "warnings": []
+      },
+      {
+        "domain": "com.au",
+        "keyword": "Diesel",
+        "status": "not_collected",
+        "raw_listing_count": null,
+        "relevant_listing_count": null,
+        "relevance_counts": null,
+        "prices": [],
+        "favourites": null,
+        "placement": null,
+        "warnings": []
+      },
+      {
+        "domain": "com.au",
+        "keyword": "Leather shoulder bag",
+        "status": "partial",
+        "raw_listing_count": 96,
+        "relevant_listing_count": 19,
+        "relevance_counts": {
+          "relevant": 19,
+          "related": 74,
+          "irrelevant": 0,
+          "uncertain": 3
+        },
+        "prices": [
+          {
+            "currency": "AUD",
+            "observations": 19,
+            "q1_cents": 4253,
+            "median_cents": 5205,
+            "q3_cents": 5804
+          }
+        ],
+        "favourites": {
+          "listings_with_count": 19,
+          "total": 772,
+          "median": 28
+        },
+        "placement": {
+          "organic": {
+            "listings": 16,
+            "listings_with_count": 16,
+            "total": 495,
+            "median": 26.0
+          },
+          "promoted": {
+            "listings": 3,
+            "listings_with_count": 3,
+            "total": 277,
+            "median": 75
+          },
+          "mixed": {
+            "listings": 0,
+            "listings_with_count": 0,
+            "total": null,
+            "median": null
+          },
+          "unknown": {
+            "listings": 0,
+            "listings_with_count": 0,
+            "total": null,
+            "median": null
+          }
+        },
+        "warnings": [
+          "additional_results_not_collected",
+          "provider_coverage_incomplete",
+          "provider_reported_partial",
+          "results_excluded_by_relevance",
+          "search_results_capped"
+        ]
+      },
+      {
+        "domain": "com.au",
+        "keyword": "Leather boots",
+        "status": "not_collected",
+        "raw_listing_count": null,
+        "relevant_listing_count": null,
+        "relevance_counts": null,
+        "prices": [],
+        "favourites": null,
+        "placement": null,
+        "warnings": []
+      },
+      {
+        "domain": "com.au",
+        "keyword": "Cashmere jumper",
+        "status": "not_collected",
+        "raw_listing_count": null,
+        "relevant_listing_count": null,
+        "relevance_counts": null,
+        "prices": [],
+        "favourites": null,
+        "placement": null,
+        "warnings": []
+      },
+      {
+        "domain": "com.au",
+        "keyword": "Ballet flats",
+        "status": "not_collected",
+        "raw_listing_count": null,
+        "relevant_listing_count": null,
+        "relevance_counts": null,
+        "prices": [],
+        "favourites": null,
+        "placement": null,
+        "warnings": []
+      },
+      {
+        "domain": "com.au",
+        "keyword": "Silk camisole",
+        "status": "not_collected",
+        "raw_listing_count": null,
+        "relevant_listing_count": null,
+        "relevance_counts": null,
+        "prices": [],
+        "favourites": null,
+        "placement": null,
+        "warnings": []
+      },
+      {
+        "domain": "de",
+        "keyword": "Prada Sport",
+        "status": "partial",
+        "raw_listing_count": 96,
+        "relevant_listing_count": 69,
+        "relevance_counts": {
+          "relevant": 69,
+          "related": 27,
+          "irrelevant": 0,
+          "uncertain": 0
+        },
+        "prices": [
+          {
+            "currency": "EUR",
+            "observations": 69,
+            "q1_cents": 7000,
+            "median_cents": 9999,
+            "q3_cents": 16200
+          }
+        ],
+        "favourites": {
+          "listings_with_count": 69,
+          "total": 3322,
+          "median": 30
+        },
+        "placement": {
+          "organic": {
+            "listings": 54,
+            "listings_with_count": 54,
+            "total": 2825,
+            "median": 30.0
+          },
+          "promoted": {
+            "listings": 15,
+            "listings_with_count": 15,
+            "total": 497,
+            "median": 35
+          },
+          "mixed": {
+            "listings": 0,
+            "listings_with_count": 0,
+            "total": null,
+            "median": null
+          },
+          "unknown": {
+            "listings": 0,
+            "listings_with_count": 0,
+            "total": null,
+            "median": null
+          }
+        },
+        "warnings": [
+          "additional_results_not_collected",
+          "provider_coverage_incomplete",
+          "provider_reported_partial",
+          "results_excluded_by_relevance",
+          "search_results_capped"
+        ]
+      },
+      {
+        "domain": "de",
+        "keyword": "Miu Miu",
+        "status": "not_collected",
+        "raw_listing_count": null,
+        "relevant_listing_count": null,
+        "relevance_counts": null,
+        "prices": [],
+        "favourites": null,
+        "placement": null,
+        "warnings": []
+      },
+      {
+        "domain": "de",
+        "keyword": "Gucci monogram",
+        "status": "not_collected",
+        "raw_listing_count": null,
+        "relevant_listing_count": null,
+        "relevance_counts": null,
+        "prices": [],
+        "favourites": null,
+        "placement": null,
+        "warnings": []
+      },
+      {
+        "domain": "de",
+        "keyword": "Jean Paul Gaultier",
+        "status": "not_collected",
+        "raw_listing_count": null,
+        "relevant_listing_count": null,
+        "relevance_counts": null,
+        "prices": [],
+        "favourites": null,
+        "placement": null,
+        "warnings": []
+      },
+      {
+        "domain": "de",
+        "keyword": "Issey Miyake",
+        "status": "not_collected",
+        "raw_listing_count": null,
+        "relevant_listing_count": null,
+        "relevance_counts": null,
+        "prices": [],
+        "favourites": null,
+        "placement": null,
+        "warnings": []
+      },
+      {
+        "domain": "de",
+        "keyword": "Paloma Wool",
+        "status": "partial",
+        "raw_listing_count": 96,
+        "relevant_listing_count": 82,
+        "relevance_counts": {
+          "relevant": 82,
+          "related": 1,
+          "irrelevant": 7,
+          "uncertain": 6
+        },
+        "prices": [
+          {
+            "currency": "EUR",
+            "observations": 82,
+            "q1_cents": 11000,
+            "median_cents": 12250,
+            "q3_cents": 17000
+          }
+        ],
+        "favourites": {
+          "listings_with_count": 82,
+          "total": 7337,
+          "median": 65.0
+        },
+        "placement": {
+          "organic": {
+            "listings": 80,
+            "listings_with_count": 80,
+            "total": 7266,
+            "median": 65.0
+          },
+          "promoted": {
+            "listings": 2,
+            "listings_with_count": 2,
+            "total": 71,
+            "median": 35.5
+          },
+          "mixed": {
+            "listings": 0,
+            "listings_with_count": 0,
+            "total": null,
+            "median": null
+          },
+          "unknown": {
+            "listings": 0,
+            "listings_with_count": 0,
+            "total": null,
+            "median": null
+          }
+        },
+        "warnings": [
+          "additional_results_not_collected",
+          "provider_coverage_incomplete",
+          "provider_reported_partial",
+          "results_excluded_by_relevance",
+          "search_results_capped"
+        ]
+      },
+      {
+        "domain": "de",
+        "keyword": "Cop Copine",
+        "status": "not_collected",
+        "raw_listing_count": null,
+        "relevant_listing_count": null,
+        "relevance_counts": null,
+        "prices": [],
+        "favourites": null,
+        "placement": null,
+        "warnings": []
+      },
+      {
+        "domain": "de",
+        "keyword": "Miss Sixty",
+        "status": "not_collected",
+        "raw_listing_count": null,
+        "relevant_listing_count": null,
+        "relevance_counts": null,
+        "prices": [],
+        "favourites": null,
+        "placement": null,
+        "warnings": []
+      },
+      {
+        "domain": "de",
+        "keyword": "Ganni",
+        "status": "not_collected",
+        "raw_listing_count": null,
+        "relevant_listing_count": null,
+        "relevance_counts": null,
+        "prices": [],
+        "favourites": null,
+        "placement": null,
+        "warnings": []
+      },
+      {
+        "domain": "de",
+        "keyword": "Diesel",
+        "status": "not_collected",
+        "raw_listing_count": null,
+        "relevant_listing_count": null,
+        "relevance_counts": null,
+        "prices": [],
+        "favourites": null,
+        "placement": null,
+        "warnings": []
+      },
+      {
+        "domain": "de",
+        "keyword": "Leather shoulder bag",
+        "status": "partial",
+        "raw_listing_count": 96,
+        "relevant_listing_count": 10,
+        "relevance_counts": {
+          "relevant": 10,
+          "related": 67,
+          "irrelevant": 0,
+          "uncertain": 19
+        },
+        "prices": [
+          {
+            "currency": "EUR",
+            "observations": 10,
+            "q1_cents": 1125,
+            "median_cents": 2250,
+            "q3_cents": 8875
+          }
+        ],
+        "favourites": {
+          "listings_with_count": 10,
+          "total": 281,
+          "median": 18.5
+        },
+        "placement": {
+          "organic": {
+            "listings": 5,
+            "listings_with_count": 5,
+            "total": 117,
+            "median": 16
+          },
+          "promoted": {
+            "listings": 5,
+            "listings_with_count": 5,
+            "total": 164,
+            "median": 21
+          },
+          "mixed": {
+            "listings": 0,
+            "listings_with_count": 0,
+            "total": null,
+            "median": null
+          },
+          "unknown": {
+            "listings": 0,
+            "listings_with_count": 0,
+            "total": null,
+            "median": null
+          }
+        },
+        "warnings": [
+          "additional_results_not_collected",
+          "provider_coverage_incomplete",
+          "provider_reported_partial",
+          "results_excluded_by_relevance",
+          "search_results_capped"
+        ]
+      },
+      {
+        "domain": "de",
+        "keyword": "Leather boots",
+        "status": "not_collected",
+        "raw_listing_count": null,
+        "relevant_listing_count": null,
+        "relevance_counts": null,
+        "prices": [],
+        "favourites": null,
+        "placement": null,
+        "warnings": []
+      },
+      {
+        "domain": "de",
+        "keyword": "Cashmere jumper",
+        "status": "not_collected",
+        "raw_listing_count": null,
+        "relevant_listing_count": null,
+        "relevance_counts": null,
+        "prices": [],
+        "favourites": null,
+        "placement": null,
+        "warnings": []
+      },
+      {
+        "domain": "de",
+        "keyword": "Ballet flats",
+        "status": "not_collected",
+        "raw_listing_count": null,
+        "relevant_listing_count": null,
+        "relevance_counts": null,
+        "prices": [],
+        "favourites": null,
+        "placement": null,
+        "warnings": []
+      },
+      {
+        "domain": "de",
+        "keyword": "Silk camisole",
+        "status": "not_collected",
+        "raw_listing_count": null,
+        "relevant_listing_count": null,
+        "relevance_counts": null,
+        "prices": [],
+        "favourites": null,
+        "placement": null,
+        "warnings": []
+      }
+    ]
+  },
+  "discovery": {
+    "status": "available",
+    "interesting": [
+      {
+        "domain": "com.au",
+        "title": "Paloma wool fernanda dots brown mules shoes RRP \u00a3240",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 30042,
+        "currency": "AUD",
+        "favourites": 873,
+        "url": "https://www.vinted.com.au/items/10022671539-paloma-wool-fernanda-dots-brown-mules-shoes-rrp-ps240",
+        "observed_at": "2026-12-09T01:14:28.361000+00:00"
+      },
+      {
+        "domain": "com.au",
+        "title": "Paloma Wool boots",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 56078,
+        "currency": "AUD",
+        "favourites": 553,
+        "url": "https://www.vinted.com.au/items/8308596834-paloma-wool-boots",
+        "observed_at": "2026-12-09T01:14:28.361000+00:00"
+      },
+      {
+        "domain": "com.au",
+        "title": "Paloma Wool Tornado Mules",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 39054,
+        "currency": "AUD",
+        "favourites": 533,
+        "url": "https://www.vinted.com.au/items/9302855652-paloma-wool-tornado-mules",
+        "observed_at": "2026-12-09T01:14:28.361000+00:00"
+      },
+      {
+        "domain": "com.au",
+        "title": "Paloma Wool Mire top grey",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 17024,
+        "currency": "AUD",
+        "favourites": 429,
+        "url": "https://www.vinted.com.au/items/9889478857-paloma-wool-mire-top-grey",
+        "observed_at": "2026-12-09T01:14:28.361000+00:00"
+      },
+      {
+        "domain": "com.au",
+        "title": "Paloma Wool Coat",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 24033,
+        "currency": "AUD",
+        "favourites": 343,
+        "url": "https://www.vinted.com.au/items/5879412952-paloma-wool-coat",
+        "observed_at": "2026-12-09T01:14:28.361000+00:00"
+      },
+      {
+        "domain": "com.au",
+        "title": "Paloma wool brown long sleeve top with stripes size s",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 17024,
+        "currency": "AUD",
+        "favourites": 328,
+        "url": "https://www.vinted.com.au/items/10728980620-paloma-wool-brown-long-sleeve-top-with-stripes-size-s",
+        "observed_at": "2026-12-09T01:14:28.361000+00:00"
+      },
+      {
+        "domain": "com.au",
+        "title": "Paloma-wool mohair alpaca knitted jumper",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 17024,
+        "currency": "AUD",
+        "favourites": 258,
+        "url": "https://www.vinted.com.au/items/9993584928-paloma-wool-mohair-alpaca-knitted-jumper",
+        "observed_at": "2026-12-09T01:14:28.361000+00:00"
+      },
+      {
+        "domain": "com.au",
+        "title": "Paloma Wool Cink Cardigan size s",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 32044,
+        "currency": "AUD",
+        "favourites": 238,
+        "url": "https://www.vinted.com.au/items/10190458926-paloma-wool-cink-cardigan-size-s",
+        "observed_at": "2026-12-09T01:14:28.361000+00:00"
+      },
+      {
+        "domain": "com.au",
+        "title": "Paloma wool aurum mohair alpaca knitted asymmetric top",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 18025,
+        "currency": "AUD",
+        "favourites": 238,
+        "url": "https://www.vinted.com.au/items/10788942126-paloma-wool-aurum-mohair-alpaca-knitted-asymmetric-top",
+        "observed_at": "2026-12-09T01:14:28.361000+00:00"
+      },
+      {
+        "domain": "com.au",
+        "title": "SS99 Prada sport 3M side bag",
+        "brand": "Prada",
+        "asking_price_cents": 21029,
+        "currency": "AUD",
+        "favourites": 227,
+        "url": "https://www.vinted.com.au/items/10069077283-ss99-prada-sport-3m-side-bag",
+        "observed_at": "2026-12-09T01:14:25.632000+00:00"
+      },
+      {
+        "domain": "com.au",
+        "title": "Red real leather shoulder bag",
+        "brand": "BILLY Bag",
+        "asking_price_cents": 5007,
+        "currency": "AUD",
+        "favourites": 28,
+        "url": "https://www.vinted.com.au/items/11137130695-red-real-leather-shoulder-bag",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00"
+      },
+      {
+        "domain": "com.au",
+        "title": "Vintage Creaciones Pla - CP Collection Made in Spain Black Genuine Leather Hobo Shoulder Bag",
+        "brand": "CP Collection",
+        "asking_price_cents": 5205,
+        "currency": "AUD",
+        "favourites": 19,
+        "url": "https://www.vinted.com.au/items/11144572643-vintage-creaciones-pla-cp-collection-made-in-spain-black-genuine-leather-hobo-shoulder-bag",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00"
+      },
+      {
+        "domain": "com.au",
+        "title": "Leather cross shoulder bag",
+        "brand": "Estilo emporia",
+        "asking_price_cents": 800,
+        "currency": "AUD",
+        "favourites": 2,
+        "url": "https://www.vinted.com.au/items/11028762965-leather-cross-shoulder-bag",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00"
+      },
+      {
+        "domain": "com.au",
+        "title": "Fabretti genuine leather vintage shoulder bag",
+        "brand": "Fabretti",
+        "asking_price_cents": 5608,
+        "currency": "AUD",
+        "favourites": 52,
+        "url": "https://www.vinted.com.au/items/11143180368-fabretti-genuine-leather-vintage-shoulder-bag",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00"
+      },
+      {
+        "domain": "com.au",
+        "title": "Fossil shoulder bag hobo full leather",
+        "brand": "Fossil",
+        "asking_price_cents": 8500,
+        "currency": "AUD",
+        "favourites": 75,
+        "url": "https://www.vinted.com.au/items/11091830424-fossil-shoulder-bag-hobo-full-leather",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00"
+      },
+      {
+        "domain": "com.au",
+        "title": "Futura genuine Italian leather burgundy shoulder bag Y2K style",
+        "brand": "Futura",
+        "asking_price_cents": 5500,
+        "currency": "AUD",
+        "favourites": 159,
+        "url": "https://www.vinted.com.au/items/11103891019-futura-genuine-italian-leather-burgundy-shoulder-bag-y2k-style",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00"
+      },
+      {
+        "domain": "com.au",
+        "title": "Lily Rose Black Leather shoulder bag",
+        "brand": "Lily Rose",
+        "asking_price_cents": 1500,
+        "currency": "AUD",
+        "favourites": 12,
+        "url": "https://www.vinted.com.au/items/11107082193-lily-rose-black-leather-shoulder-bag",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00"
+      },
+      {
+        "domain": "com.au",
+        "title": "Real leather shoulder hobo bag",
+        "brand": "Marks & Spencer",
+        "asking_price_cents": 8011,
+        "currency": "AUD",
+        "favourites": 25,
+        "url": "https://www.vinted.com.au/items/11141501393-real-leather-shoulder-hobo-bag",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00"
+      },
+      {
+        "domain": "com.au",
+        "title": "Next 100% Genuine Leather Tan Brown Y2K Hobo Shoulder Bag Boho Buckle Handbag",
+        "brand": "Next",
+        "asking_price_cents": 8011,
+        "currency": "AUD",
+        "favourites": 64,
+        "url": "https://www.vinted.com.au/items/11113449982-next-100-genuine-leather-tan-brown-y2k-hobo-shoulder-bag-boho-buckle-handbag",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00"
+      },
+      {
+        "domain": "com.au",
+        "title": "Ollie & Nic Black Genuine Leather Shoulder Bag \u2013 Vintage Style Large Tote",
+        "brand": "Ollie & Nic",
+        "asking_price_cents": 5005,
+        "currency": "AUD",
+        "favourites": 13,
+        "url": "https://www.vinted.com.au/items/11143136125-ollie-nic-black-genuine-leather-shoulder-bag-vintage-style-large-tote",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00"
+      },
+      {
+        "domain": "com.au",
+        "title": "Rowallan tan leather shoulder bag",
+        "brand": "Rowallan",
+        "asking_price_cents": 4006,
+        "currency": "AUD",
+        "favourites": 27,
+        "url": "https://www.vinted.com.au/items/11136088016-rowallan-tan-leather-shoulder-bag",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00"
+      },
+      {
+        "domain": "com.au",
+        "title": "Status anxiety black leather off shoulder bag",
+        "brand": "Status Anxiety",
+        "asking_price_cents": 2200,
+        "currency": "AUD",
+        "favourites": 4,
+        "url": "https://www.vinted.com.au/items/11144750650-status-anxiety-black-leather-off-shoulder-bag",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00"
+      },
+      {
+        "domain": "com.au",
+        "title": "Yellow leather  The Wolf Gang shoulder bag",
+        "brand": "The Wolf Gang",
+        "asking_price_cents": 4500,
+        "currency": "AUD",
+        "favourites": 78,
+        "url": "https://www.vinted.com.au/items/11122098380-yellow-leather-the-wolf-gang-shoulder-bag",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00"
+      },
+      {
+        "domain": "com.au",
+        "title": "Y2K Black Genuine Leather Shoulder Bag Diamant\u00e9 Buckle",
+        "brand": "Via Spiga",
+        "asking_price_cents": 3000,
+        "currency": "AUD",
+        "favourites": 43,
+        "url": "https://www.vinted.com.au/items/11106211816-y2k-black-genuine-leather-shoulder-bag-diamante-buckle",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00"
+      },
+      {
+        "domain": "com.au",
+        "title": "vintage dark navy leather shoulder bag gold buckles hobo y2k 2000s",
+        "brand": "Vintage Supply",
+        "asking_price_cents": 7010,
+        "currency": "AUD",
+        "favourites": 40,
+        "url": "https://www.vinted.com.au/items/11141266772-vintage-dark-navy-leather-shoulder-bag-gold-buckles-hobo-y2k-2000s",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00"
+      },
+      {
+        "domain": "de",
+        "title": "Paloma Wool Donalti cardigan",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 18000,
+        "currency": "EUR",
+        "favourites": 657,
+        "url": "https://www.vinted.de/items/10024962968-paloma-wool-donalti-cardigan",
+        "observed_at": "2026-12-09T01:14:36.741000+00:00"
+      },
+      {
+        "domain": "de",
+        "title": "Lassie top Paloma Wool",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 10500,
+        "currency": "EUR",
+        "favourites": 590,
+        "url": "https://www.vinted.de/items/9393584920-lassie-top-paloma-wool",
+        "observed_at": "2026-12-09T01:14:36.741000+00:00"
+      },
+      {
+        "domain": "de",
+        "title": "Prada Sport 00\u2019s Black Wool Bomber Jacket",
+        "brand": "Prada",
+        "asking_price_cents": 13000,
+        "currency": "EUR",
+        "favourites": 438,
+        "url": "https://www.vinted.de/items/6819970261-prada-sport-00s-black-wool-bomber-jacket",
+        "observed_at": "2026-12-09T01:14:34.140000+00:00"
+      },
+      {
+        "domain": "de",
+        "title": "Paloma wool top",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 13500,
+        "currency": "EUR",
+        "favourites": 290,
+        "url": "https://www.vinted.de/items/9936331973-paloma-wool-top",
+        "observed_at": "2026-12-09T01:14:36.741000+00:00"
+      },
+      {
+        "domain": "de",
+        "title": "Paloma Wool Yellow Duckfeet Platform Boots",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 13000,
+        "currency": "EUR",
+        "favourites": 244,
+        "url": "https://www.vinted.de/items/10988310864-paloma-wool-yellow-duckfeet-platform-boots",
+        "observed_at": "2026-12-09T01:14:36.741000+00:00"
+      },
+      {
+        "domain": "de",
+        "title": "Paloma Wool Tasche / Beutel",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 13000,
+        "currency": "EUR",
+        "favourites": 230,
+        "url": "https://www.vinted.de/items/11094590466-paloma-wool-tasche-beutel",
+        "observed_at": "2026-12-09T01:14:36.741000+00:00"
+      },
+      {
+        "domain": "de",
+        "title": "Paloma wool Alexia",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 16000,
+        "currency": "EUR",
+        "favourites": 204,
+        "url": "https://www.vinted.de/items/11086392926-paloma-wool-alexia",
+        "observed_at": "2026-12-09T01:14:36.741000+00:00"
+      },
+      {
+        "domain": "de",
+        "title": "Paloma Wool game knit sweater",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 13000,
+        "currency": "EUR",
+        "favourites": 203,
+        "url": "https://www.vinted.de/items/8055718739-paloma-wool-game-knit-sweater",
+        "observed_at": "2026-12-09T01:14:36.741000+00:00"
+      },
+      {
+        "domain": "de",
+        "title": "Paloma Wool Coat",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 18500,
+        "currency": "EUR",
+        "favourites": 176,
+        "url": "https://www.vinted.de/items/7779139006-paloma-wool-coat",
+        "observed_at": "2026-12-09T01:14:36.741000+00:00"
+      },
+      {
+        "domain": "de",
+        "title": "Neuer Pailletten Rock von Paloma Woll",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 32500,
+        "currency": "EUR",
+        "favourites": 172,
+        "url": "https://www.vinted.de/items/9696412159-neuer-pailletten-rock-von-paloma-woll",
+        "observed_at": "2026-12-09T01:14:36.741000+00:00"
+      },
+      {
+        "domain": "de",
+        "title": "Coccinelle Leather Moon Luna Shoulder bag Hobo slouch Y2K classy Crossbody Echtleder",
+        "brand": "Coccinelle",
+        "asking_price_cents": 9500,
+        "currency": "EUR",
+        "favourites": 49,
+        "url": "https://www.vinted.de/items/11099927124-coccinelle-leather-moon-luna-shoulder-bag-hobo-slouch-y2k-classy-crossbody-echtleder",
+        "observed_at": "2026-12-09T01:14:39.506000+00:00"
+      },
+      {
+        "domain": "de",
+        "title": "Vintage Francesco Biasia oversized hobo bag in vibrant red genuine leather",
+        "brand": "Francesco Biasia",
+        "asking_price_cents": 7000,
+        "currency": "EUR",
+        "favourites": 21,
+        "url": "https://www.vinted.de/items/11140929833-vintage-francesco-biasia-oversized-hobo-bag-in-vibrant-red-genuine-leather",
+        "observed_at": "2026-12-09T01:14:39.506000+00:00"
+      },
+      {
+        "domain": "de",
+        "title": "FURLA 1927 Leder Umh\u00e4ngetasche \u2013 Salbeigr\u00fcn \u2013 Wie neu",
+        "brand": "Furla",
+        "asking_price_cents": 13200,
+        "currency": "EUR",
+        "favourites": 5,
+        "url": "https://www.vinted.de/items/10432239260-furla-1927-leder-umhangetasche-salbeigrun-wie-neu",
+        "observed_at": "2026-12-09T01:14:39.506000+00:00"
+      },
+      {
+        "domain": "de",
+        "title": "Vintage Salvatore Ferragamo Black Patent Leather Gancini Shoulder Bag",
+        "brand": "Salvatore Ferragamo",
+        "asking_price_cents": 12500,
+        "currency": "EUR",
+        "favourites": 78,
+        "url": "https://www.vinted.de/items/11097606042-vintage-salvatore-ferragamo-black-patent-leather-gancini-shoulder-bag",
+        "observed_at": "2026-12-09T01:14:39.506000+00:00"
+      },
+      {
+        "domain": "de",
+        "title": "Umh\u00e4ngetasche Vera Pelle beige",
+        "brand": "Vera Pelle",
+        "asking_price_cents": 1100,
+        "currency": "EUR",
+        "favourites": 52,
+        "url": "https://www.vinted.de/items/11142091791-umhangetasche-vera-pelle-beige",
+        "observed_at": "2026-12-09T01:14:39.506000+00:00"
+      },
+      {
+        "domain": "de",
+        "title": "Vintage Y2K Leather City style archive shopping shoulder Bag Stockholm Pashanim",
+        "brand": "Vintage Dressing",
+        "asking_price_cents": 3000,
+        "currency": "EUR",
+        "favourites": 11,
+        "url": "https://www.vinted.de/items/11141514742-vintage-y2k-leather-city-style-archive-shopping-shoulder-bag-stockholm-pashanim",
+        "observed_at": "2026-12-09T01:14:39.506000+00:00"
+      }
+    ],
+    "affordable": [
+      {
+        "domain": "com.au",
+        "title": "Leather cross shoulder bag",
+        "brand": "Estilo emporia",
+        "asking_price_cents": 800,
+        "currency": "AUD",
+        "favourites": 2,
+        "url": "https://www.vinted.com.au/items/11028762965-leather-cross-shoulder-bag",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Lily Rose Black Leather shoulder bag",
+        "brand": "Lily Rose",
+        "asking_price_cents": 1500,
+        "currency": "AUD",
+        "favourites": 12,
+        "url": "https://www.vinted.com.au/items/11107082193-lily-rose-black-leather-shoulder-bag",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Status anxiety black leather off shoulder bag",
+        "brand": "Status Anxiety",
+        "asking_price_cents": 2200,
+        "currency": "AUD",
+        "favourites": 4,
+        "url": "https://www.vinted.com.au/items/11144750650-status-anxiety-black-leather-off-shoulder-bag",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Y2K Black Genuine Leather Shoulder Bag Diamant\u00e9 Buckle",
+        "brand": "Via Spiga",
+        "asking_price_cents": 3000,
+        "currency": "AUD",
+        "favourites": 43,
+        "url": "https://www.vinted.com.au/items/11106211816-y2k-black-genuine-leather-shoulder-bag-diamante-buckle",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Rowallan tan leather shoulder bag",
+        "brand": "Rowallan",
+        "asking_price_cents": 4006,
+        "currency": "AUD",
+        "favourites": 27,
+        "url": "https://www.vinted.com.au/items/11136088016-rowallan-tan-leather-shoulder-bag",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Yellow leather  The Wolf Gang shoulder bag",
+        "brand": "The Wolf Gang",
+        "asking_price_cents": 4500,
+        "currency": "AUD",
+        "favourites": 78,
+        "url": "https://www.vinted.com.au/items/11122098380-yellow-leather-the-wolf-gang-shoulder-bag",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Forest green genuine leather tote shoulder bag",
+        "brand": null,
+        "asking_price_cents": 4500,
+        "currency": "AUD",
+        "favourites": 24,
+        "url": "https://www.vinted.com.au/items/11144159718-forest-green-genuine-leather-tote-shoulder-bag",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Ollie & Nic Black Genuine Leather Shoulder Bag \u2013 Vintage Style Large Tote",
+        "brand": "Ollie & Nic",
+        "asking_price_cents": 5005,
+        "currency": "AUD",
+        "favourites": 13,
+        "url": "https://www.vinted.com.au/items/11143136125-ollie-nic-black-genuine-leather-shoulder-bag-vintage-style-large-tote",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Red real leather shoulder bag",
+        "brand": "BILLY Bag",
+        "asking_price_cents": 5007,
+        "currency": "AUD",
+        "favourites": 28,
+        "url": "https://www.vinted.com.au/items/11137130695-red-real-leather-shoulder-bag",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Prada Sport Pocket Logo T-Shirt",
+        "brand": "Prada",
+        "asking_price_cents": 5007,
+        "currency": "AUD",
+        "favourites": 8,
+        "url": "https://www.vinted.com.au/items/11141418571-prada-sport-pocket-logo-t-shirt",
+        "observed_at": "2026-12-09T01:14:25.632000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Vintage Creaciones Pla - CP Collection Made in Spain Black Genuine Leather Hobo Shoulder Bag",
+        "brand": "CP Collection",
+        "asking_price_cents": 5205,
+        "currency": "AUD",
+        "favourites": 19,
+        "url": "https://www.vinted.com.au/items/11144572643-vintage-creaciones-pla-cp-collection-made-in-spain-black-genuine-leather-hobo-shoulder-bag",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Vintage Y2K Burgundy Oxblood Leather Multi-Zip Hobo Bag Shoulder Crossbody",
+        "brand": null,
+        "asking_price_cents": 5327,
+        "currency": "AUD",
+        "favourites": 39,
+        "url": "https://www.vinted.com.au/items/11128924608-vintage-y2k-burgundy-oxblood-leather-multi-zip-hobo-bag-shoulder-crossbody",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Prada sport striped polo",
+        "brand": "Prada",
+        "asking_price_cents": 5407,
+        "currency": "AUD",
+        "favourites": 64,
+        "url": "https://www.vinted.com.au/items/10605227859-prada-sport-striped-polo",
+        "observed_at": "2026-12-09T01:14:25.632000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Futura genuine Italian leather burgundy shoulder bag Y2K style",
+        "brand": "Futura",
+        "asking_price_cents": 5500,
+        "currency": "AUD",
+        "favourites": 159,
+        "url": "https://www.vinted.com.au/items/11103891019-futura-genuine-italian-leather-burgundy-shoulder-bag-y2k-style",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Real leather Brown shoulder bag",
+        "brand": "Zara",
+        "asking_price_cents": 5608,
+        "currency": "AUD",
+        "favourites": 58,
+        "url": "https://www.vinted.com.au/items/11137798338-real-leather-brown-shoulder-bag",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Fabretti genuine leather vintage shoulder bag",
+        "brand": "Fabretti",
+        "asking_price_cents": 5608,
+        "currency": "AUD",
+        "favourites": 52,
+        "url": "https://www.vinted.com.au/items/11143180368-fabretti-genuine-leather-vintage-shoulder-bag",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Paloma wool tshirt",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 5800,
+        "currency": "AUD",
+        "favourites": 106,
+        "url": "https://www.vinted.com.au/items/11104643031-paloma-wool-tshirt",
+        "observed_at": "2026-12-09T01:14:28.361000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Dark Brown & Black Leather Trim Shoulder Bag \u2013 Vintage Style",
+        "brand": null,
+        "asking_price_cents": 6000,
+        "currency": "AUD",
+        "favourites": 10,
+        "url": "https://www.vinted.com.au/items/11134127187-dark-brown-black-leather-trim-shoulder-bag-vintage-style",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Prada sport pink top",
+        "brand": "Prada",
+        "asking_price_cents": 6008,
+        "currency": "AUD",
+        "favourites": 9,
+        "url": "https://www.vinted.com.au/items/10854426988-prada-sport-pink-top",
+        "observed_at": "2026-12-09T01:14:25.632000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Textured knitted zip-up cardigan",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 6008,
+        "currency": "AUD",
+        "favourites": 58,
+        "url": "https://www.vinted.com.au/items/10903212169-textured-knitted-zip-up-cardigan",
+        "observed_at": "2026-12-09T01:14:28.361000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Green hat",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 6008,
+        "currency": "AUD",
+        "favourites": 13,
+        "url": "https://www.vinted.com.au/items/10990149020-green-hat",
+        "observed_at": "2026-12-09T01:14:28.361000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Oversized Hobo Shoulder Bag with Minimalist Urban Style",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 6809,
+        "currency": "AUD",
+        "favourites": 51,
+        "url": "https://www.vinted.com.au/items/11133507908-oversized-hobo-shoulder-bag-with-minimalist-urban-style",
+        "observed_at": "2026-12-09T01:14:28.361000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Prada Sport glasses",
+        "brand": "Prada",
+        "asking_price_cents": 7000,
+        "currency": "AUD",
+        "favourites": 9,
+        "url": "https://www.vinted.com.au/items/10421560902-prada-sport-glasses",
+        "observed_at": "2026-12-09T01:14:25.632000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "SS99 Prada Sport Rear Pocket Grey t shirt",
+        "brand": "Prada",
+        "asking_price_cents": 7010,
+        "currency": "AUD",
+        "favourites": 21,
+        "url": "https://www.vinted.com.au/items/10185520696-ss99-prada-sport-rear-pocket-grey-t-shirt",
+        "observed_at": "2026-12-09T01:14:25.632000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Prada Sport Beige Pants",
+        "brand": "Prada",
+        "asking_price_cents": 7010,
+        "currency": "AUD",
+        "favourites": 10,
+        "url": "https://www.vinted.com.au/items/10969731309-prada-sport-beige-pants",
+        "observed_at": "2026-12-09T01:14:25.632000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Prada Sport Black Mesh and Neoprene Low Top Sneakers Size 10 black/white",
+        "brand": "Prada",
+        "asking_price_cents": 7010,
+        "currency": "AUD",
+        "favourites": 6,
+        "url": "https://www.vinted.com.au/items/11007622122-prada-sport-black-mesh-and-neoprene-low-top-sneakers-size-10-blackwhite",
+        "observed_at": "2026-12-09T01:14:25.632000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "vintage dark navy leather shoulder bag gold buckles hobo y2k 2000s",
+        "brand": "Vintage Supply",
+        "asking_price_cents": 7010,
+        "currency": "AUD",
+        "favourites": 40,
+        "url": "https://www.vinted.com.au/items/11141266772-vintage-dark-navy-leather-shoulder-bag-gold-buckles-hobo-y2k-2000s",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Prada Sport (Linea Rossa) Beige Full-Zip Knitted Jumper \u2013 Suede Patches",
+        "brand": "Prada",
+        "asking_price_cents": 7210,
+        "currency": "AUD",
+        "favourites": 37,
+        "url": "https://www.vinted.com.au/items/11005318146-prada-sport-linea-rossa-beige-full-zip-knitted-jumper-suede-patches",
+        "observed_at": "2026-12-09T01:14:25.632000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Leather tote bag",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 7600,
+        "currency": "AUD",
+        "favourites": 58,
+        "url": "https://www.vinted.com.au/items/11092067309-leather-tote-bag",
+        "observed_at": "2026-12-09T01:14:28.361000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Prada Sport Linea Rossa Black Leather Lace-Up Shoose/ Trainers 38.5, 5.5 uk size",
+        "brand": "Prada",
+        "asking_price_cents": 7611,
+        "currency": "AUD",
+        "favourites": 12,
+        "url": "https://www.vinted.com.au/items/11036042837-prada-sport-linea-rossa-black-leather-lace-up-shoose-trainers-385-55-uk-size",
+        "observed_at": "2026-12-09T01:14:25.632000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Prada sport trousers",
+        "brand": "Prada",
+        "asking_price_cents": 8011,
+        "currency": "AUD",
+        "favourites": 91,
+        "url": "https://www.vinted.com.au/items/10118483113-prada-sport-trousers",
+        "observed_at": "2026-12-09T01:14:25.632000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Next 100% Genuine Leather Tan Brown Y2K Hobo Shoulder Bag Boho Buckle Handbag",
+        "brand": "Next",
+        "asking_price_cents": 8011,
+        "currency": "AUD",
+        "favourites": 64,
+        "url": "https://www.vinted.com.au/items/11113449982-next-100-genuine-leather-tan-brown-y2k-hobo-shoulder-bag-boho-buckle-handbag",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Real leather shoulder hobo bag",
+        "brand": "Marks & Spencer",
+        "asking_price_cents": 8011,
+        "currency": "AUD",
+        "favourites": 25,
+        "url": "https://www.vinted.com.au/items/11141501393-real-leather-shoulder-hobo-bag",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Vintage Prada Sport Polo",
+        "brand": "Prada",
+        "asking_price_cents": 8412,
+        "currency": "AUD",
+        "favourites": 2,
+        "url": "https://www.vinted.com.au/items/11113041445-vintage-prada-sport-polo",
+        "observed_at": "2026-12-09T01:14:25.632000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Fossil shoulder bag hobo full leather",
+        "brand": "Fossil",
+        "asking_price_cents": 8500,
+        "currency": "AUD",
+        "favourites": 75,
+        "url": "https://www.vinted.com.au/items/11091830424-fossil-shoulder-bag-hobo-full-leather",
+        "observed_at": "2026-12-09T01:14:31.076000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Prada sport striped polo shirt (L)",
+        "brand": "Prada",
+        "asking_price_cents": 9012,
+        "currency": "AUD",
+        "favourites": 66,
+        "url": "https://www.vinted.com.au/items/10240565618-prada-sport-striped-polo-shirt-l",
+        "observed_at": "2026-12-09T01:14:25.632000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Vintage prada sport shirt",
+        "brand": "Prada",
+        "asking_price_cents": 9012,
+        "currency": "AUD",
+        "favourites": 135,
+        "url": "https://www.vinted.com.au/items/10245371214-vintage-prada-sport-shirt",
+        "observed_at": "2026-12-09T01:14:25.632000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Vintage Prada Sport Linea Rossa 4P1180 Double-Strap Leather Trainers Size 8",
+        "brand": "Prada",
+        "asking_price_cents": 9012,
+        "currency": "AUD",
+        "favourites": 75,
+        "url": "https://www.vinted.com.au/items/10462669730-vintage-prada-sport-linea-rossa-4p1180-double-strap-leather-trainers-size-8",
+        "observed_at": "2026-12-09T01:14:25.632000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Prada Sport Cotton Pique Polo Shirt Grey Men\u2019s Medium",
+        "brand": "Prada",
+        "asking_price_cents": 9012,
+        "currency": "AUD",
+        "favourites": 10,
+        "url": "https://www.vinted.com.au/items/10970933157-prada-sport-cotton-pique-polo-shirt-grey-mens-medium",
+        "observed_at": "2026-12-09T01:14:25.632000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Paloma Wool Alpaca Jumper fit Size S",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 9012,
+        "currency": "AUD",
+        "favourites": 20,
+        "url": "https://www.vinted.com.au/items/11142090539-paloma-wool-alpaca-jumper-fit-size-s",
+        "observed_at": "2026-12-09T01:14:28.361000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Prada Sport Women\u2019s Joggers",
+        "brand": "Prada",
+        "asking_price_cents": 9012,
+        "currency": "AUD",
+        "favourites": 18,
+        "url": "https://www.vinted.com.au/items/9919484080-prada-sport-womens-joggers",
+        "observed_at": "2026-12-09T01:14:25.632000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "com.au",
+        "title": "Prada Sport SS 2000 sneakers",
+        "brand": "Prada",
+        "asking_price_cents": 9613,
+        "currency": "AUD",
+        "favourites": 90,
+        "url": "https://www.vinted.com.au/items/9863583476-prada-sport-ss-2000-sneakers",
+        "observed_at": "2026-12-09T01:14:25.632000+00:00",
+        "threshold_cents": 10000
+      },
+      {
+        "domain": "de",
+        "title": "Vintage Black Pebbled Genuine Leather Crossbody / Shoulder Bag",
+        "brand": null,
+        "asking_price_cents": 590,
+        "currency": "EUR",
+        "favourites": 38,
+        "url": "https://www.vinted.de/items/11124379551-vintage-black-pebbled-genuine-leather-crossbody-shoulder-bag",
+        "observed_at": "2026-12-09T01:14:39.506000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Leder Umh\u00e4ngetasche",
+        "brand": null,
+        "asking_price_cents": 600,
+        "currency": "EUR",
+        "favourites": 6,
+        "url": "https://www.vinted.de/items/11134645422-leder-umhangetasche",
+        "observed_at": "2026-12-09T01:14:39.506000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Umh\u00e4ngetasche Vera Pelle beige",
+        "brand": "Vera Pelle",
+        "asking_price_cents": 1100,
+        "currency": "EUR",
+        "favourites": 52,
+        "url": "https://www.vinted.de/items/11142091791-umhangetasche-vera-pelle-beige",
+        "observed_at": "2026-12-09T01:14:39.506000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Vintage leder/fauxleder Braun Handbag/Umh\u00e4ngetasche",
+        "brand": "Vintage Love",
+        "asking_price_cents": 1200,
+        "currency": "EUR",
+        "favourites": 16,
+        "url": "https://www.vinted.de/items/11125247368-vintage-lederfauxleder-braun-handbagumhangetasche",
+        "observed_at": "2026-12-09T01:14:39.506000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Ledertasche Umh\u00e4ngetasche Echtleder Handmade",
+        "brand": null,
+        "asking_price_cents": 1500,
+        "currency": "EUR",
+        "favourites": 5,
+        "url": "https://www.vinted.de/items/11128072321-ledertasche-umhangetasche-echtleder-handmade",
+        "observed_at": "2026-12-09T01:14:39.506000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Prada Sport Linea Rossa Metallic Sneakers, Gold and Silver, Size 41",
+        "brand": "Prada",
+        "asking_price_cents": 2000,
+        "currency": "EUR",
+        "favourites": 8,
+        "url": "https://www.vinted.de/items/11099808331-prada-sport-linea-rossa-metallic-sneakers-gold-and-silver-size-41",
+        "observed_at": "2026-12-09T01:14:34.140000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Vintage Prada Sport Hose Schwarz | M",
+        "brand": "Prada",
+        "asking_price_cents": 2600,
+        "currency": "EUR",
+        "favourites": 151,
+        "url": "https://www.vinted.de/items/10647925136-vintage-prada-sport-hose-schwarz-m",
+        "observed_at": "2026-12-09T01:14:34.140000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Prada Sport Poloshirt Creme Rotes Label Gr. L",
+        "brand": "Prada",
+        "asking_price_cents": 2790,
+        "currency": "EUR",
+        "favourites": 2,
+        "url": "https://www.vinted.de/items/11046280362-prada-sport-poloshirt-creme-rotes-label-gr-l",
+        "observed_at": "2026-12-09T01:14:34.140000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Gr\u00fcne M\u00fctze",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 2800,
+        "currency": "EUR",
+        "favourites": 21,
+        "url": "https://www.vinted.de/items/11015679366-grune-mutze",
+        "observed_at": "2026-12-09T01:14:36.741000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Rote M\u00fctze",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 2800,
+        "currency": "EUR",
+        "favourites": 23,
+        "url": "https://www.vinted.de/items/11108309241-rote-mutze",
+        "observed_at": "2026-12-09T01:14:36.741000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Braune Sturmhaube",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 2900,
+        "currency": "EUR",
+        "favourites": 68,
+        "url": "https://www.vinted.de/items/11096637418-braune-sturmhaube",
+        "observed_at": "2026-12-09T01:14:36.741000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Prada Sport Hemd schwarz",
+        "brand": "Prada",
+        "asking_price_cents": 3000,
+        "currency": "EUR",
+        "favourites": 59,
+        "url": "https://www.vinted.de/items/10548101816-prada-sport-hemd-schwarz",
+        "observed_at": "2026-12-09T01:14:34.140000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Prada Sport Hose",
+        "brand": "Prada",
+        "asking_price_cents": 3000,
+        "currency": "EUR",
+        "favourites": 31,
+        "url": "https://www.vinted.de/items/10563159747-prada-sport-hose",
+        "observed_at": "2026-12-09T01:14:34.140000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Rote M\u00fctze",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 3000,
+        "currency": "EUR",
+        "favourites": 25,
+        "url": "https://www.vinted.de/items/11096527166-rote-mutze",
+        "observed_at": "2026-12-09T01:14:36.741000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Graue M\u00fctze",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 3000,
+        "currency": "EUR",
+        "favourites": 25,
+        "url": "https://www.vinted.de/items/11096641749-graue-mutze",
+        "observed_at": "2026-12-09T01:14:36.741000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Vintage Y2K Leather City style archive shopping shoulder Bag Stockholm Pashanim",
+        "brand": "Vintage Dressing",
+        "asking_price_cents": 3000,
+        "currency": "EUR",
+        "favourites": 11,
+        "url": "https://www.vinted.de/items/11141514742-vintage-y2k-leather-city-style-archive-shopping-shoulder-bag-stockholm-pashanim",
+        "observed_at": "2026-12-09T01:14:39.506000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Bonnet gris",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 3100,
+        "currency": "EUR",
+        "favourites": 14,
+        "url": "https://www.vinted.de/items/11133359376-bonnet-gris",
+        "observed_at": "2026-12-09T01:14:36.741000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Bonnet rouge",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 3100,
+        "currency": "EUR",
+        "favourites": 15,
+        "url": "https://www.vinted.de/items/11133395666-bonnet-rouge",
+        "observed_at": "2026-12-09T01:14:36.741000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Rote M\u00fctze",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 3500,
+        "currency": "EUR",
+        "favourites": 46,
+        "url": "https://www.vinted.de/items/10996650580-rote-mutze",
+        "observed_at": "2026-12-09T01:14:36.741000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Prada CD Case, Grau im klassischen Prada Sport Mesh",
+        "brand": "Prada",
+        "asking_price_cents": 4000,
+        "currency": "EUR",
+        "favourites": 43,
+        "url": "https://www.vinted.de/items/11092641271-prada-cd-case-grau-im-klassischen-prada-sport-mesh",
+        "observed_at": "2026-12-09T01:14:34.140000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Vintage Prada Linea Rossa sneakers",
+        "brand": "Prada",
+        "asking_price_cents": 5000,
+        "currency": "EUR",
+        "favourites": 28,
+        "url": "https://www.vinted.de/items/11082691189-vintage-prada-linea-rossa-sneakers",
+        "observed_at": "2026-12-09T01:14:34.140000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Prada Sport Sneaker Camoscio Grigio Vintage Linea Rossa Y2K Shoes",
+        "brand": "Prada",
+        "asking_price_cents": 5000,
+        "currency": "EUR",
+        "favourites": 24,
+        "url": "https://www.vinted.de/items/11124192904-prada-sport-sneaker-camoscio-grigio-vintage-linea-rossa-y2k-shoes",
+        "observed_at": "2026-12-09T01:14:34.140000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Mules Plateforme Prada Sport Vintage 2000s Bande Rouge Noires",
+        "brand": "Prada",
+        "asking_price_cents": 5400,
+        "currency": "EUR",
+        "favourites": 141,
+        "url": "https://www.vinted.de/items/11093153667-mules-plateforme-prada-sport-vintage-2000s-bande-rouge-noires",
+        "observed_at": "2026-12-09T01:14:34.140000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Pantalon flare en velours c\u00f4tel\u00e9 Paloma Wool- Taille 34-Tr\u00e8s bon \u00e9tat",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 5500,
+        "currency": "EUR",
+        "favourites": 68,
+        "url": "https://www.vinted.de/items/10587377537-pantalon-flare-en-velours-cotele-paloma-wool-taille-34-tres-bon-etat",
+        "observed_at": "2026-12-09T01:14:36.741000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Prada Linea Rossa Zip 3/4 Pants Y2K 2000\u2019",
+        "brand": "Prada",
+        "asking_price_cents": 5500,
+        "currency": "EUR",
+        "favourites": 30,
+        "url": "https://www.vinted.de/items/10682045719-prada-linea-rossa-zip-34-pants-y2k-2000",
+        "observed_at": "2026-12-09T01:14:34.140000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Prada Sport / Prada Linea Rossa Vintage-Sneaker 2000er",
+        "brand": "Prada",
+        "asking_price_cents": 6000,
+        "currency": "EUR",
+        "favourites": 72,
+        "url": "https://www.vinted.de/items/10936575862-prada-sport-prada-linea-rossa-vintage-sneaker-2000er",
+        "observed_at": "2026-12-09T01:14:34.140000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Paloma Wool Mantel Apolo",
+        "brand": "Paloma Wool",
+        "asking_price_cents": 6000,
+        "currency": "EUR",
+        "favourites": 62,
+        "url": "https://www.vinted.de/items/10988392998-paloma-wool-mantel-apolo",
+        "observed_at": "2026-12-09T01:14:36.741000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Prada Sport",
+        "brand": "Prada",
+        "asking_price_cents": 6000,
+        "currency": "EUR",
+        "favourites": 37,
+        "url": "https://www.vinted.de/items/11018130136-prada-sport",
+        "observed_at": "2026-12-09T01:14:34.140000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Prada sport 90s iconic calves fasteners nylon pants",
+        "brand": "Prada",
+        "asking_price_cents": 6000,
+        "currency": "EUR",
+        "favourites": 120,
+        "url": "https://www.vinted.de/items/11084775141-prada-sport-90s-iconic-calves-fasteners-nylon-pants",
+        "observed_at": "2026-12-09T01:14:34.140000+00:00",
+        "threshold_cents": 6000
+      },
+      {
+        "domain": "de",
+        "title": "Paloma Wool",
+        "brand": null,
+        "asking_price_cents": 6000,
+        "currency": "EUR",
+        "favourites": 3,
+        "url": "https://www.vinted.de/items/11130460033-paloma-wool",
+        "observed_at": "2026-12-09T01:14:36.741000+00:00",
+        "threshold_cents": 6000
+      }
+    ],
+    "below_reference": []
+  }
+}
