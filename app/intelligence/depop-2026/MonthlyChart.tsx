@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Asterisk from "../Asterisk";
 import { months } from "./snapshot";
 
 const peak = Math.max(...months.map(({ items }) => items));
@@ -44,13 +45,16 @@ export default function MonthlyChart() {
                 />
               </span>
               <span aria-hidden="true" className={`mt-2 text-[10px] sm:text-xs ${active ? "font-bold underline underline-offset-4" : ""}`}>
-                {entry.label.slice(0, 3)}{isPartial && <sup>*</sup>}
+                {entry.label.slice(0, 3)}
+                {isPartial && <sup><Asterisk className="inline-block h-auto w-2" sizes="8px" /></sup>}
               </span>
             </button>
           );
         })}
       </div>
-      <p className="mt-2 text-xs leading-relaxed">* December covers the first seven days.</p>
+      <p className="mt-2 text-xs leading-relaxed">
+        <Asterisk className="inline-block h-auto w-2 align-baseline" sizes="8px" /> December covers the first seven days.
+      </p>
     </figure>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Asterisk from "../Asterisk";
 import { sections } from "./sections";
 import styles from "./edition.module.css";
 
@@ -14,7 +15,7 @@ export default function IntelligenceHome() {
       <header className={styles.hero}>
         <h1>Fashion<br />through data.</h1>
         <div className={styles.heroAside}>
-          <span aria-hidden="true" className={styles.asterisk}>✳</span>
+          <Asterisk className={styles.asterisk} sizes="(max-width: 467px) 56px, (max-width: 1333px) 12vw, 160px" />
           <p>What we wore.<br />What we want.<br />What comes next.</p>
         </div>
       </header>

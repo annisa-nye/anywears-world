@@ -13,7 +13,7 @@
 .skip:focus { top: 1rem; }
 .masthead, .footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--ink); padding-block: 1.2rem; border-bottom: 1px solid var(--ink); }
 .wordmark { font-weight: 750; font-size: clamp(1.02rem, 2.3vw, 1.5rem); letter-spacing: -.055em; }
-.wordmark span { color: var(--accent); -webkit-text-stroke: .55px var(--ink); }
+.wordmarkAsterisk { display: inline-block; width: 1em; height: auto; vertical-align: -.12em; }
 .world, .mono, .navigation, .footer { font-family: var(--font-geist-mono), monospace; font-size: .75rem; }
 .world { text-align: end; }
 .navigation { display: flex; flex-wrap: wrap; gap: .3rem clamp(.6rem, 2.7vw, 2.5rem); border-bottom: 1px solid var(--rule); color: var(--ink); }
@@ -25,7 +25,7 @@
 .hero h1, .intro h1 { font-size: clamp(3.25rem, 10vw, 10rem); line-height: .87; font-weight: 750; letter-spacing: -.09em; margin-inline-start: -.055em; }
 .heroAside { display: grid; gap: .65rem; align-items: center; grid-template-columns: auto 1fr; }
 .heroAside p { font-size: clamp(1rem, 2.1vw, 1.75rem); font-weight: 600; line-height: 1.22; letter-spacing: -.045em; }
-.asterisk { color: var(--accent); -webkit-text-stroke: 1px var(--ink); font-size: clamp(3.5rem, 12vw, 10rem); line-height: .9; }
+.asterisk { width: clamp(3.5rem, 12vw, 10rem); height: auto; }
 .contents { list-style: none; padding: 0; border-top: 1px solid var(--ink); }
 .contents li { border-bottom: 1px solid var(--rule); }
 .contents a { display: grid; gap: .45rem .85rem; grid-template-columns: 2rem minmax(0, 1fr) 1.3rem; padding: 1.1rem .25rem; align-items: baseline; }
