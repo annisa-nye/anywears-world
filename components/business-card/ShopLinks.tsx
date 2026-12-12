@@ -1,17 +1,6 @@
 import Link from "next/link";
 
-const shops = [
-  {
-    name: "depop",
-    username: "@anywearshop",
-    href: "https://www.depop.com/anywearshop/",
-  },
-  {
-    name: "vinted",
-    username: "@anywearshop",    // Replace with your verified Vinted profile URL.
-    href: "https://www.vinted.com.au/member/3165405155",
-  },
-];
+import { shops } from "@/lib/shop-links";
 
 export default function ShopLinks() {
   return (

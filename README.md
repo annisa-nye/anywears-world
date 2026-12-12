@@ -307,3 +307,26 @@ More than a website for a fashion archive, it is a continuing experiment in **be
 Melbourne, Australia → Berlin, Germany.
 
 *An ongoing collection.*
+
+## Digital market pages
+
+Each QR code links directly to its seller. Use `/pay` for Anywears, `/market/vivian` for Archival Loves and `/market/natasha` for Affluence Archive. All three routes have `noindex` metadata. Guests should approve their layout and payment information before deployment.
+
+Use `.env.example` to configure `.env.local` or the hosting environment. Set both `MARKET_<SELLER>_PAY_ID` and `MARKET_<SELLER>_RECIPIENT` for each seller (`ANYWEARS`, `VIVIAN`, `NATASHA`). Keep PayIDs as strings to preserve leading zeroes. If either value is missing, the card directs customers to ask the seller. Active payment details are public on the corresponding route. Keep environment files and local build artifacts out of Git.
+
+Shop names, neutral guest styling, logos, card copy, social handles and review counts are maintained in `lib/market/sellers.ts`. The environment template lists optional HTTPS overrides for the permanent Anywears links. Add a guest by using their URL slug as a unique configuration key and specifying their own payment environment-variable names.
+
+To retire a guest, set their production active flag to `false` (`MARKET_VIVIAN_ACTIVE` or `MARKET_NATASHA_ACTIVE`) and deploy the new configuration. Keep the active flags consistent at build and runtime. The guest routes check the flag before serving a response, including for prerendered routes. Guest PayIDs render at request time and guest responses use `Cache-Control: private, no-store`. Unknown and inactive slugs return 404.
+
+### Browser checks
+
+Run the exported function in `tests/market.browser.mjs` with a Playwright page against a local production server on port 3131. In a clean test checkout with no `.env.local`, build and start the active fixture.
+
+```sh
+MARKET_ANYWEARS_PAY_ID=test@example.invalid MARKET_ANYWEARS_RECIPIENT="Test recipient" npm run build
+MARKET_VIVIAN_PAY_ID=0000000001 MARKET_VIVIAN_RECIPIENT="Vivian fixture recipient" \
+  MARKET_NATASHA_PAY_ID=0000000002 MARKET_NATASHA_RECIPIENT="Natasha fixture recipient" \
+  npm run start -- --hostname 127.0.0.1 --port 3131
+```
+
+To check missing configuration, omit a guest payment variable when starting the server and pass `{ guests: { vivian: "missing" } }` (or use `natasha`) to the browser check. To test the lifecycle guard against an existing build, restart the same build with the guest's active flag set to `false` and pass `"inactive"` for that guest.

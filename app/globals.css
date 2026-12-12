@@ -32,3 +32,31 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .market-reveal {
+    animation: market-reveal 200ms ease-out both;
+  }
+}
+
+@keyframes market-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+
+.seller-page {
+  padding: max(1.5rem, env(safe-area-inset-top))
+    max(1.25rem, env(safe-area-inset-right))
+    calc(0.875rem + env(safe-area-inset-bottom))
+    max(1.25rem, env(safe-area-inset-left));
+}
+
+.seller-payment-summary {
+  list-style: none;
+}
+
+.seller-payment-summary::-webkit-details-marker {
+  display: none;
+}
