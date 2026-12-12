@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import SellerPage from "@/components/market/SellerPage";
 import { getGuestSeller, getGuestSlugs } from "@/lib/market/sellers";
 
@@ -21,6 +22,14 @@ export async function generateMetadata({ params }: PageProps<"/market/[slug]">):
   return { title: `Pay ${seller.name}`, description: seller.tagline ?? `Pay and find ${seller.name} online.` };
 }
 
-export default async function GuestSellerPage({ params }: PageProps<"/market/[slug]">) {
+async function GuestSeller({ params }: Pick<PageProps<"/market/[slug]">, "params">) {
   return <SellerPage seller={await requireGuest(params)} />;
+}
+
+export default function GuestSellerPage({ params }: PageProps<"/market/[slug]">) {
+  return (
+    <Suspense fallback={null}>
+      <GuestSeller params={params} />
+    </Suspense>
+  );
 }

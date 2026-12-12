@@ -1,3 +1,5 @@
+import type { StaticImageData } from "next/image";
+
 export type MarketLink = {
   name: string;
   href: string;
@@ -19,6 +21,7 @@ export type SellerConfig = {
   name: string;
   location?: string;
   logo?: { src: string; alt: string };
+  headingLogo?: { image: StaticImageData; displayWidth: number };
   tagline?: string;
   description?: string;
   theme: SellerTheme;

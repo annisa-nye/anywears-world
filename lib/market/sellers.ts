@@ -1,4 +1,6 @@
 import { shops } from "@/lib/shop-links";
+import natashaWordmark from "@/public/images/sellers/natasha-wordmark.png";
+import vivianWordmark from "@/public/images/sellers/vivian-wordmark.png";
 import type { MarketLink, SellerConfig } from "./types";
 
 function httpsUrl(value?: string) {
@@ -82,6 +84,7 @@ export const sellers = {
   vivian: {
     name: "Archival Loves",
     location: "Melbourne",
+    headingLogo: { image: vivianWordmark, displayWidth: 272 },
     theme: guestTheme,
     payment: {
       ...guestPayment,
@@ -95,6 +98,7 @@ export const sellers = {
   natasha: {
     name: "Affluence Archive",
     location: "Melbourne",
+    headingLogo: { image: natashaWordmark, displayWidth: 104 },
     theme: guestTheme,
     payment: {
       ...guestPayment,

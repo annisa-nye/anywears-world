@@ -8,9 +8,9 @@ export default function EditorialDirectory({ links, guest }: { links: MarketLink
   const muted = guest ? "text-(--seller-primary)/85" : "text-brand-blue/85";
   const descriptorWidth = guest ? "max-w-[46vw] wrap-anywhere" : "";
   return (
-    <section aria-labelledby="seller-directory-heading" className="mt-4 text-(--seller-primary) sm:mt-7">
+    <section aria-labelledby="seller-directory-heading" className={`text-(--seller-primary) ${guest ? "mt-9" : "mt-4 sm:mt-7"}`}>
       <EditorialDirectoryHeading />
-      <ol aria-label="Online links" role="list" className="mt-1.5 border-t border-current">
+      <ol aria-label="Online links" role="list" className={`border-t border-current ${guest ? "mt-2.5" : "mt-1.5"}`}>
         {links.map(({ name, href, descriptor, reviews }, index) => {
           const title = (
             <>

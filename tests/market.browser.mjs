@@ -47,6 +47,7 @@ async function checkMissingRoute(page, path) {
 }
 
 async function checkLayout(page, path, name, paymentText) {
+  const guest = path !== "/pay";
   for (const [width, height] of [[375, 667], [390, 844], [393, 852], [430, 932]]) {
     await page.setViewportSize({ width, height });
     await checkPaymentPage(page, path, name);
@@ -56,7 +57,19 @@ async function checkLayout(page, path, name, paymentText) {
     check(bounds.height >= 44 && bounds.y + bounds.height <= height, `${path} payment card is outside the ${width}px viewport`);
 
     const links = await page.getByRole("list", { name: "Online links" }).boundingBox();
-    check(links && links.y + links.height <= height, `${path} links do not fit at ${width}px`);
+    check(links && (guest || links.y + links.height <= height), `${path} links do not fit at ${width}px`);
+    if (guest) {
+      const logo = page.getByRole("heading", { name, level: 1 }).getByRole("img", { name });
+      const preservesAspectRatio = await logo.evaluate(async (image) => {
+        await image.decode();
+        const { width, height } = image.getBoundingClientRect();
+        const sourceWidth = Number(image.getAttribute("width"));
+        const sourceHeight = Number(image.getAttribute("height"));
+        return width > 0 && Math.abs(height - width * sourceHeight / sourceWidth) < 1;
+      });
+      check(preservesAspectRatio, `${path} logo is distorted at ${width}px`);
+      await checkDirectoryGap(page, path, width);
+    }
     {
       const card = await page.locator("details").boundingBox();
       const rows = await page.getByRole("list", { name: "Online links" }).locator("li > :is(a, button)").all();
@@ -70,9 +83,25 @@ async function checkLayout(page, path, name, paymentText) {
 
     await summary.click();
     await page.getByText(paymentText, { exact: true }).waitFor();
+    if (guest) {
+      await checkDirectoryGap(page, path, width);
+      const lastLink = page.getByRole("list", { name: "Online links" }).getByRole("link").last();
+      await lastLink.scrollIntoViewIfNeeded();
+      check(await lastLink.evaluate((link) => {
+        const { top, bottom } = link.getBoundingClientRect();
+        return top >= 0 && bottom <= innerHeight;
+      }), `${path} links cannot be reached at ${width}px`);
+    }
     check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${path} expanded content overflows at ${width}px`);
     await summary.click();
   }
+}
+
+async function checkDirectoryGap(page, path, width) {
+  const card = await page.locator("details").boundingBox();
+  const heading = await page.locator("#seller-directory-heading").boundingBox();
+  const gap = heading.y - (card.y + card.height);
+  check(gap >= 32 && gap <= 40, `${path} has a ${gap}px directory gap at ${width}px`);
 }
 
 async function checkGuest(page, slug, state) {

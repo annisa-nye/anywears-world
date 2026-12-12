@@ -11,7 +11,7 @@ const wordmarks: Record<SellerTheme["wordmark"], string> = {
 };
 
 export default function SellerPage({ seller }: { seller: SellerConfig }) {
-  const { theme, shopStats } = seller;
+  const { theme, shopStats, headingLogo } = seller;
   const colors = {
     "--seller-background": theme.background,
     "--seller-primary": theme.primary,
@@ -36,25 +36,38 @@ export default function SellerPage({ seller }: { seller: SellerConfig }) {
               {seller.location}
             </p>
           )}
-          <div className="mt-3 flex items-center justify-between gap-2">
-            <h1 className={`min-w-0 ${wordmarkSize} leading-[0.95] wrap-break-word text-(--seller-primary) ${wordmarks[theme.wordmark]} ${theme.lowercase ? "lowercase" : ""}`}>
-              {seller.name}
-            </h1>
-            {seller.logo && (
+          {headingLogo ? (
+            <h1 className="mt-4 flex min-h-40 items-center justify-center">
               <Image
-                src={seller.logo.src}
-                alt={seller.logo.alt}
-                width={72}
-                height={72}
-                className="size-11 shrink-0 object-contain sm:size-16"
+                src={headingLogo.image}
+                alt={seller.name}
+                sizes={`${headingLogo.displayWidth}px`}
+                loading="eager"
+                className="h-auto max-w-full"
+                style={{ width: headingLogo.displayWidth }}
               />
-            )}
-          </div>
+            </h1>
+          ) : (
+            <div className="mt-3 flex items-center justify-between gap-2">
+              <h1 className={`min-w-0 ${wordmarkSize} leading-[0.95] wrap-break-word text-(--seller-primary) ${wordmarks[theme.wordmark]} ${theme.lowercase ? "lowercase" : ""}`}>
+                {seller.name}
+              </h1>
+              {seller.logo && (
+                <Image
+                  src={seller.logo.src}
+                  alt={seller.logo.alt}
+                  width={72}
+                  height={72}
+                  className="size-11 shrink-0 object-contain sm:size-16"
+                />
+              )}
+            </div>
+          )}
           {seller.tagline && <p className="mt-3 text-sm sm:text-base">{seller.tagline}</p>}
           {seller.description && <p className="mt-2 max-w-prose text-sm">{seller.description}</p>}
         </header>
 
-        <div className="mt-4.5 sm:mt-8">
+        <div className={headingLogo ? "mt-6 sm:mt-8" : "mt-4.5 sm:mt-8"}>
           <PaymentCard seller={seller} />
         </div>
 
