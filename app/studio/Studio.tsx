@@ -21,8 +21,14 @@ export default function Studio() {
   async function add(files: File[]) {
     if (photos.length + files.length > 12) throw new Error("Choose up to 12 photographs per listing");
     let next = [...photos];
-    for (const file of files) { setMessage(`Compressing ${file.name}…`); next = [...next, await optimise(file)]; await setFiles(next); }
-    setMessage("Photographs ready. Nothing has been saved to Notion yet.");
+    const failures: string[] = [];
+    for (const file of files) {
+      setMessage(`Compressing ${file.name}…`);
+      try { next = [...next, await optimise(file)]; await setFiles(next); }
+      catch (error) { failures.push(error instanceof Error ? error.message : `${file.name}: could not add photograph`); }
+    }
+    setMessage(`${next.length - photos.length} photographs added. Nothing has been saved to Notion yet.`);
+    if (failures.length) throw new Error(failures.join("\n"));
   }
   async function generate() {
     if (!draft) return;

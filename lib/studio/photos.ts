@@ -1,22 +1,26 @@
 export async function optimise(file: File): Promise<File> {
   if (!/\.(jpe?g|png|heic|heif)$/i.test(file.name) && !["image/jpeg", "image/png", "image/heic", "image/heif"].includes(file.type)) throw new Error(`${file.name}: unsupported format. Choose JPEG, PNG, HEIC or HEIF.`);
-  let source: Blob = file;
-  if (/\.(heic|heif)$/i.test(file.name) || /image\/hei[cf]/.test(file.type)) {
-    try {
-      const { default: convert } = await import("heic2any");
-      const converted = await convert({ blob: file, toType: "image/jpeg", quality: .92 });
-      source = Array.isArray(converted) ? converted[0] : converted;
-    } catch {
-      // Safari may decode formats newer than the fallback library supports.
-      source = file;
-    }
-  }
-  const url = URL.createObjectURL(source);
+  let url = URL.createObjectURL(file);
+  const canvas = document.createElement("canvas");
   try {
     const image = new Image(); image.src = url;
-    try { await image.decode(); } catch { throw new Error(`${file.name}: this browser could not decode the photograph. Export it as JPEG and retry; your saved photographs are safe.`); }
+    try {
+      // Safari can decode HEIC natively and the photo picker may already return JPEG bytes.
+      await image.decode();
+    } catch {
+      try {
+        const { heicTo } = await import("heic-to");
+        const converted = await heicTo({ blob: file, type: "image/jpeg", quality: .92 });
+        URL.revokeObjectURL(url);
+        url = URL.createObjectURL(converted);
+        image.src = url;
+        await image.decode();
+      } catch {
+        throw new Error(`${file.name}: HEIC decoding failed. Retry this photo individually; other successfully added photos are retained.`);
+      }
+    }
     const ratio = Math.min(1, 1600 / Math.max(image.naturalWidth, image.naturalHeight));
-    const canvas = document.createElement("canvas"); canvas.width = Math.round(image.naturalWidth * ratio); canvas.height = Math.round(image.naturalHeight * ratio);
+    canvas.width = Math.round(image.naturalWidth * ratio); canvas.height = Math.round(image.naturalHeight * ratio);
     const ctx = canvas.getContext("2d"); if (!ctx) throw new Error("Image processing unavailable");
     ctx.fillStyle = "white"; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
     let blob: Blob | null = null;
@@ -26,7 +30,7 @@ export async function optimise(file: File): Promise<File> {
     }
     if (!blob || blob.size > 3000000) throw new Error("Photograph is too large after optimisation; try a smaller image");
     return new File([blob], file.name.replace(/\.[^.]+$/, ".jpg"), { type: "image/jpeg" });
-  } finally { URL.revokeObjectURL(url); }
+  } finally { URL.revokeObjectURL(url); canvas.width = 0; canvas.height = 0; }
 }
 
 export async function photoQueue(id: string, files?: File[]): Promise<File[]> {
