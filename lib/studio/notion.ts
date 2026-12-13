@@ -16,16 +16,34 @@ export async function schema() {
   return data.properties;
 }
 export function newReference(value: unknown): asserts value is string {
-  if (typeof value !== "string" || !/^AW-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(value)) throw new Error("Invalid new-listing reference");
+  if (typeof value !== "string" || !/^AW-(?:\d{3,}|[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12})$/i.test(value)) throw new Error("Use an inventory reference such as AW-365");
 }
-export async function findNew(ref: string) {
+export async function findNew(ref: string, key?: string) {
   newReference(ref);
+  if (/^AW-\d+$/.test(ref) && (!key || !/^AW-[a-f0-9-]{36}$/i.test(key))) throw new Error("Missing internal save identifier");
   const result = await notion(`data_sources/${source()}/query`, { filter: { property: "Ref", rich_text: { equals: ref } } });
   if (result.results.length > 1) throw new Error("Multiple records match this new reference. Stop and review in Notion.");
   const page = result.results[0];
   if (page) {
     const stored = (page.properties["Studio Data"]?.rich_text ?? []).map((x: any) => x.plain_text ?? x.text?.content ?? "").join("");
-    if (JSON.parse(stored || "{}").generator !== "minimal-v1") throw new Error("This is not a record created by this generator; it will not be changed.");
+    const data = JSON.parse(stored || "{}");
+    if (data.generator !== "minimal-v1" || (/^AW-\d+$/.test(ref) && data.key !== key)) throw new Error(`${ref} already belongs to another item. Use the next available reference; the existing record will not be changed.`);
   }
   return page;
+}
+
+export async function nextReference() {
+  const properties = await schema();
+  const property = encodeURIComponent(properties.Ref.id);
+  let cursor: string | undefined; let highest = 0;
+  do {
+    const batch = await notion(`data_sources/${source()}/query?filter_properties=${property}`, { page_size: 100, ...(cursor ? { start_cursor: cursor } : {}) });
+    for (const row of batch.results) {
+      const ref = (row.properties.Ref?.rich_text ?? []).map((x: any) => x.plain_text ?? x.text?.content ?? "").join("");
+      const match = /^AW-(\d+)$/.exec(ref);
+      if (match) highest = Math.max(highest, Number(match[1]));
+    }
+    cursor = batch.has_more ? batch.next_cursor : undefined;
+  } while (cursor);
+  return `AW-${String(highest + 1).padStart(3, "0")}`;
 }

@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createHash } from "node:crypto";
 import sharp from "sharp";
 import { authenticated, COOKIE } from "@/lib/studio/auth";
-import { findNew, newReference, notion, rich, schema, source } from "@/lib/studio/notion";
+import { findNew, nextReference, newReference, notion, rich, schema, source } from "@/lib/studio/notion";
 import { Listing, platforms, render, validateApproval, validateProduct } from "@/lib/studio/model";
 export const maxDuration = 60;
 const json = (value: unknown, status = 200) => NextResponse.json(value, { status, headers: { "Cache-Control": "private, no-store" } });
@@ -14,6 +14,7 @@ export async function POST(request: NextRequest, context: { params: Promise<{ pa
   try {
     if (Number(request.headers.get("content-length")) > 3500000) throw new Error("Photographs exceed the 3 MB request limit. Remove some and retry.");
     const [route] = (await context.params).path;
+    if (route === "reference") return json({ ref: await nextReference() });
     if (route === "generate") {
       if (!process.env.OPENAI_API_KEY) throw new Error("Set OPENAI_API_KEY in the Vercel project environment variables");
       const data = await request.formData(); const ref = data.get("ref"); newReference(ref);
@@ -64,11 +65,11 @@ export async function POST(request: NextRequest, context: { params: Promise<{ pa
       })) as Listing["descriptions"];
       if (!Number.isInteger(body.photoCount) || body.photoCount < 1 || body.photoCount > 12) throw new Error("Choose 1–12 photographs");
       validateApproval({ product, descriptions, photos: Array(body.photoCount).fill({}) } as Listing);
-      const existing = await findNew(body.ref);
+      const existing = await findNew(body.ref, body.key);
       if (existing) return json({ id: existing.id, url: existing.url });
       if (body.reconcile) { createSubmitted = true; throw new Error("The previous create has not been confirmed. Retry recovery later or inspect Notion. A second record will not be created."); }
       const properties = await schema();
-      const patch: any = { Ref: { rich_text: rich(body.ref) }, "Item Name": { title: rich(product.name) }, "Cost Price": { number: product.cost }, "Listed Price": { number: product.price }, Size: { rich_text: rich(product.size) }, Description: { rich_text: rich(platforms.map(p => `${p.toUpperCase()}\n${descriptions[p]}`).join("\n\n")) }, Status: { status: { name: "Draft" } }, "Studio Data": { rich_text: rich(JSON.stringify({ generator: "minimal-v1", product, descriptions, photoCount: body.photoCount })) } };
+      const patch: any = { Ref: { rich_text: rich(body.ref) }, "Item Name": { title: rich(product.name) }, "Cost Price": { number: product.cost }, "Listed Price": { number: product.price }, Size: { rich_text: rich(product.size) }, Description: { rich_text: rich(platforms.map(p => `${p.toUpperCase()}\n${descriptions[p]}`).join("\n\n")) }, Status: { status: { name: "Draft" } }, "Studio Data": { rich_text: rich(JSON.stringify({ generator: "minimal-v1", key: body.key, product, descriptions, photoCount: body.photoCount })) } };
       for (const [key, field] of [["Brand", "brand"], ["Category", "category"], ["Condition", "condition"]] as const) {
         if (properties[key]?.select?.options?.some((x: any) => x.name === product[field])) patch[key] = { select: { name: product[field] } };
       }
@@ -84,18 +85,18 @@ export async function POST(request: NextRequest, context: { params: Promise<{ pa
       const metadata = await sharp(bytes, { limitInputPixels: 40000000 }).metadata();
       if (metadata.format !== "jpeg" || Math.max(metadata.width ?? 0, metadata.height ?? 0) > 2048) throw new Error("Photo must be compressed before saving");
       const name = `${createHash("sha256").update(bytes).digest("hex")}.jpg`;
-      const page = await findNew(ref); if (!page) throw new Error("Save the record first");
+      const page = await findNew(ref, String(data.get("key") || "")); if (!page) throw new Error("Save the record first");
       if (page.properties.Photo.files.some((x: any) => x.name === name)) return json({ ok: true });
       const upload = await notion("file_uploads", { mode: "single_part", filename: name, content_type: "image/jpeg" });
       const form = new FormData(); form.set("file", new Blob([new Uint8Array(bytes)], { type: "image/jpeg" }), name);
       const sent = await notion(`file_uploads/${upload.id}/send`, form); if (sent.status !== "uploaded") throw new Error("Upload not confirmed; retry save");
-      const fresh = await findNew(ref); const files = fresh.properties.Photo.files;
+      const fresh = await findNew(ref, String(data.get("key") || "")); const files = fresh.properties.Photo.files;
       if (!files.some((x: any) => x.name === name)) await notion(`pages/${fresh.id}`, { properties: { Photo: { files: [...files, { name, type: "file_upload", file_upload: { id: upload.id } }] } }, ...(!files.length ? { cover: { type: "file_upload", file_upload: { id: upload.id } } } : {}) }, "PATCH");
       return json({ ok: true });
     }
     if (route === "finish") {
-      const { ref, names } = await request.json(); newReference(ref);
-      const page = await findNew(ref); if (!page) throw new Error("Record not found");
+      const { ref, names, key } = await request.json(); newReference(ref);
+      const page = await findNew(ref, key); if (!page) throw new Error("Record not found");
       if (!Array.isArray(names) || !names.length || names.some(n => !page.properties.Photo.files.some((f: any) => f.name === n))) throw new Error("Some photographs are not yet saved. Retry save.");
       await notion(`pages/${page.id}`, { properties: { Status: { status: { name: "Ready to list" } } } }, "PATCH");
       return json({ url: page.url });

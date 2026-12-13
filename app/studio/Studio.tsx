@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { emptyProduct, Listing, platforms, Product, render, validateApproval } from "@/lib/studio/model";
 import { optimise, photoQueue } from "@/lib/studio/photos";
 import s from "./studio.module.css";
-type Draft = { ref: string; product: Product; descriptions: Listing["descriptions"]; warnings: string[]; attempted: boolean; saved: string };
+type Draft = { ref: string; key?: string; product: Product; descriptions: Listing["descriptions"]; warnings: string[]; attempted: boolean; saved: string };
 const fresh = (): Draft => ({ ref: `AW-${crypto.randomUUID()}`, product: { ...emptyProduct }, descriptions: { depop: "", vinted: "", facebook: "" }, warnings: [], attempted: false, saved: "" });
 async function api(path: string, body: unknown) {
   const response = await fetch(`/api/studio/${path}`, { method: "POST", headers: body instanceof FormData ? {} : { "Content-Type": "application/json" }, body: body instanceof FormData ? body : JSON.stringify(body) });
@@ -13,7 +13,13 @@ async function api(path: string, body: unknown) {
 export default function Studio() {
   const [draft, setDraft] = useState<Draft | null>(null), [photos, setPhotos] = useState<File[]>([]), [previews, setPreviews] = useState<string[]>([]);
   const [busy, setBusy] = useState(false), [message, setMessage] = useState(""), [error, setError] = useState("");
-  useEffect(() => { Promise.resolve().then(async () => { const saved = localStorage.getItem("studio-generator"); setDraft(saved ? JSON.parse(saved) : fresh()); const files = await photoQueue("minimal-generator"); setPhotos(files); setPreviews(files.map(p => URL.createObjectURL(p))); }).catch(() => setError("Could not restore this device’s draft. Please reload.")); }, []);
+  useEffect(() => { Promise.resolve().then(async () => { const saved = localStorage.getItem("studio-generator"); let restored: Draft = saved ? JSON.parse(saved) : fresh();
+      if (!/^AW-\d{3,}$/.test(restored.ref) && !restored.attempted && !restored.saved) {
+        const { ref } = await api("reference", {});
+        restored = { ...restored, key: restored.key || restored.ref, ref, descriptions: Object.fromEntries(platforms.map(p => [p, restored.descriptions[p].replaceAll(restored.ref, ref)])) as Listing["descriptions"] };
+        localStorage.setItem("studio-generator", JSON.stringify(restored));
+      }
+      setDraft(restored); const files = await photoQueue("minimal-generator"); setPhotos(files); setPreviews(files.map(p => URL.createObjectURL(p))); }).catch(() => setError("Could not restore this device’s draft. Please reload.")); }, []);
   useEffect(() => () => previews.forEach(u => URL.revokeObjectURL(u)), [previews]);
   function update(value: Draft) { localStorage.setItem("studio-generator", JSON.stringify(value)); setDraft(value); }
   async function run(work: () => Promise<void>) { setBusy(true); setError(""); try { await work(); } catch (e) { setMessage(""); setError(e instanceof Error ? e.message : "Please retry"); } finally { setBusy(false); } }
@@ -53,9 +59,9 @@ export default function Studio() {
         setMessage(`Saving photograph ${i + 1} of ${photos.length}…`);
         const bytes = await photos[i].arrayBuffer(); const digest = await crypto.subtle.digest("SHA-256", bytes);
         names.push(Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("") + ".jpg");
-        const data = new FormData(); data.set("ref", draft.ref); data.set("photo", photos[i]); await api("upload", data);
+        const data = new FormData(); data.set("ref", draft.ref); data.set("key", draft.key || draft.ref); data.set("photo", photos[i]); await api("upload", data);
       }
-      const result = await api("finish", { ref: draft.ref, names }); update({ ...draft, attempted: true, saved: result.url }); setMessage("Saved to Notion with native photographs. Ready to list.");
+      const result = await api("finish", { ref: draft.ref, key: draft.key, names }); update({ ...draft, attempted: true, saved: result.url }); setMessage("Saved to Notion with native photographs. Ready to list.");
     });
   }
   function edit(key: keyof Product, value: string) { if (draft) update({ ...draft, product: { ...draft.product, [key]: key === "cost" || key === "price" ? value === "" ? null : Number(value) : value } }); }
@@ -67,6 +73,6 @@ export default function Studio() {
       {hasCopy && <><h2>03 / Review your listings</h2>{draft.warnings.length > 0 && <ul className={s.error}>{draft.warnings.map((w, i) => <li key={i}>{w}</li>)}</ul>}<p>Confirm labels, materials, condition and shipping promises. Unknown details must stay unknown.</p><details><summary>Review product facts</summary>{(["name", "brand", "size", "category", "colour", "material", "details", "intro", "keywords"] as const).map(key => <label key={key}>{key[0].toUpperCase() + key.slice(1)}<input value={draft.product[key]} onChange={e => edit(key, e.target.value)} /></label>)}<button onClick={() => update({ ...draft, descriptions: render(draft.product, draft.ref) })}>Apply edited facts to descriptions</button></details></>}
     </fieldset>
     {hasCopy && <>{platforms.map(platform => <section key={platform}><h2>{platform === "facebook" ? "Facebook Marketplace" : platform[0].toUpperCase() + platform.slice(1)}</h2><label>{platform} description<textarea disabled={busy || draft.attempted} className={s.description} value={draft.descriptions[platform]} onChange={e => update({ ...draft, descriptions: { ...draft.descriptions, [platform]: e.target.value } })} /></label><p className={s.muted}>{[...draft.descriptions[platform]].length} / 899 characters including title</p><button onClick={() => run(async () => { await navigator.clipboard.writeText(draft.descriptions[platform]); setMessage(`${platform} description copied`); })}>Copy description</button></section>)}<p className={s.muted}>Reference: {draft.ref}</p>{!draft.saved && <button className={s.primary} disabled={busy} onClick={() => run(save)}>{draft.attempted ? "Retry the same save" : "Approve & save to Notion"}</button>}</>}
-    {draft.saved && <><p><a href={draft.saved} target="_blank" rel="noreferrer">Open saved record in Notion ↗</a></p><button disabled={busy} onClick={() => run(async () => { await setFiles([]); update(fresh()); setMessage(""); })}>Create another listing</button></>}
+    {draft.saved && <><p><a href={draft.saved} target="_blank" rel="noreferrer">Open saved record in Notion ↗</a></p><button disabled={busy} onClick={() => run(async () => { const next = fresh(); const { ref } = await api("reference", {}); await setFiles([]); update({ ...next, key: next.ref, ref }); setMessage(""); })}>Create another listing</button></>}
   </main>;
 }
