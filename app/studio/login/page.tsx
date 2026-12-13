@@ -1,0 +1,3 @@
+export default function Login() {
+  return <main style={{ maxWidth: 440, margin: "12vh auto", padding: 24 }}><p>ANYWEARS / PRIVATE STUDIO</p><h1 style={{ fontSize: 40, color: "#1e1ea4" }}>Welcome back.</h1><p>Sign in to your inventory and listing workspace.</p><form action="/api/studio/session" method="post"><label htmlFor="password">Studio passphrase</label><input style={{ display: "block", width: "100%", padding: 14, border: "1px solid #aaa", margin: "16px 0" }} id="password" name="password" type="password" autoComplete="current-password" required /><button style={{ background: "#1e1ea4", color: "white", padding: "14px 24px" }}>Sign in</button></form><p>If sign-in returns here, check your passphrase and try again.</p></main>;
+}
