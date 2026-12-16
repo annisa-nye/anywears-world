@@ -1,14 +1,16 @@
+import { renderVinted } from "./vinted";
+export { vintedTitle } from "./vinted";
 export const platforms = ["depop", "vinted", "facebook"] as const;
 export type Platform = typeof platforms[number];
-export type Product = { style: string; sizingGroup: string; name: string; brand: string; size: string; category: string; colour: string; material: string; condition: string; details: string; measurements: string; notes: string; intro: string; keywords: string; price: number | null; cost: number | null };
+export type Product = { vintedIntro: string; style: string; sizingGroup: string; name: string; brand: string; size: string; category: string; colour: string; material: string; condition: string; details: string; measurements: string; notes: string; intro: string; keywords: string; price: number | null; cost: number | null };
 export type Listing = { id: string; ref: string; url: string; modified: string; created: string; approved: boolean; product: Product; descriptions: Record<Platform, string>; statuses: Record<Platform, string>; photos: { name: string; url: string }[]; warnings: string[] };
-export const emptyProduct: Product = { style: "", sizingGroup: "", name: "", brand: "", size: "", category: "", colour: "", material: "", condition: "", details: "", measurements: "", notes: "", intro: "", keywords: "", price: null, cost: null };
+export const emptyProduct: Product = { vintedIntro: "", style: "", sizingGroup: "", name: "", brand: "", size: "", category: "", colour: "", material: "", condition: "", details: "", measurements: "", notes: "", intro: "", keywords: "", price: null, cost: null };
 export function validateProduct(input: unknown): Product {
   if (!input || typeof input !== "object") throw new Error("Invalid product");
   const result = { ...emptyProduct };
   for (const key of Object.keys(result) as (keyof Product)[]) {
     const raw = (input as Record<string, unknown>)[key];
-    const value = raw === undefined && ["style", "sizingGroup"].includes(key) ? "" : raw;
+    const value = raw === undefined && ["style", "sizingGroup", "vintedIntro"].includes(key) ? "" : raw;
     if (key === "price" || key === "cost") {
       if (value !== null && (typeof value !== "number" || !Number.isFinite(value) || value < 0 || value > 1000000)) throw new Error(`Invalid ${key}`);
       result[key] = value as number | null;
@@ -34,15 +36,6 @@ export function sizeConversion(p: Product): string {
   const row = rows.find(r => r[systems.indexOf(match[1].toUpperCase())] === Number(match[2]));
   return row ? "Approx. equivalents: " + systems.filter(x=>x!==match[1].toUpperCase()).map(x=>x+" "+row[systems.indexOf(x)]).join(" / ") + " (ASOS guide; brand fit varies)." : "";
 }
-export function vintedTitle(p: Product): string {
-  const parts = [p.brand, p.colour, p.name || p.category, p.style, p.size && "Size " + p.size, ...p.keywords.split(/[,\n]/).slice(0,2)];
-  let title = "";
-  for (const part of parts) {
-    const clean = (part || "").replace(/#/g, "").replace(/\s+/g," ").trim();
-    if (clean && !title.toLowerCase().includes(clean.toLowerCase())) title += (title ? " · " : "") + clean;
-  }
-  return title;
-}
 export function render(p: Product, ref: string): Record<Platform, string> {
   const facts = [p.material, ...p.details.split("\n")].filter(Boolean);
   const fit = [p.size && `Tagged size: ${p.size}`, sizeConversion(p), p.measurements].filter(Boolean);
@@ -50,7 +43,7 @@ export function render(p: Product, ref: string): Record<Platform, string> {
   const bullets = (v: string[]) => v.map(x => `• ${x}`).join("\n");
   return {
     depop: `✿ ${ref} • ${p.name} ✿\n\n${p.intro}\n\n･:࿔ೃ⋆ ❀ ⋆ೃ࿔:･\n\n❀⋆ Details ⋆❀\n${bullets(facts)}\n\n❀⋆ Fit ⋆❀\n${bullets(fit)}\n\n❀⋆ Condition ⋆❀\n• ${p.condition}\n\n💌 Packed with love by Anywears\n📦 Tracked AusPost shipping\n⚡ Ships same or next business day\n\n${tags}\n\n♡ Ref: ${ref}`,
-    vinted: `${vintedTitle(p)}\n\n${[p.intro, ...facts, ...fit, `Condition: ${p.condition}`].filter(Boolean).join("\n")}`,
+    vinted: renderVinted(p).description,
     facebook: `${p.name}\n\n${p.price === null ? "" : `AUD $${p.price}\n`}${facts.join(" ")}\n${fit.join(" · ")}\nCondition: ${p.condition}`,
   };
 }
