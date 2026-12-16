@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import MarketCheckout from "@/components/market/MarketCheckout";
-import { sellers, getPayId } from "@/lib/market/sellers";
-import { shops } from "@/lib/shop-links";
+import { PayIdCopyProvider } from "@/components/market/PayIdCopyContext";
+import SellerPage from "@/components/market/SellerPage";
+import { sellers } from "@/lib/market/sellers";
 
 export const metadata: Metadata = {
   title: "Pay Anywears",
@@ -10,6 +10,8 @@ export const metadata: Metadata = {
 
 export default function PayPage() {
   return (
-    <MarketCheckout payId={getPayId(sellers.anywears.payment)} depop={sellers.anywears.links.find(link => link.name === "Depop")?.href || shops[0].href} />
+    <PayIdCopyProvider>
+      <SellerPage seller={sellers.anywears} />
+    </PayIdCopyProvider>
   );
 }
