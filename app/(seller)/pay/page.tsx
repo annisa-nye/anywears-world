@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { MARKET_MODE } from "@/lib/market/config";
-import AnywearsPayment from "@/components/market/AnywearsPayment";
+import AnywearsCheckout from "@/components/market/AnywearsCheckout";
 import { sellers, getPayId } from "@/lib/market/sellers";
 
 export const metadata: Metadata = {
@@ -11,5 +11,7 @@ export const metadata: Metadata = {
 
 export default function PayPage() {
   if (!MARKET_MODE) redirect("/");
-  return <AnywearsPayment payId={getPayId(sellers.anywears.payment)} />;
+  const depop = sellers.anywears.links.find(link => link.name === "Depop");
+  const rating = depop && "reviews" in depop ? depop.reviews.rating : 0;
+  return <AnywearsCheckout payId={getPayId(sellers.anywears.payment)} depopRating={rating} />;
 }

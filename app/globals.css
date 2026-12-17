@@ -100,3 +100,17 @@ body {
   .market-landing figure, .market-landing figure img { max-height: calc(100svh - 264px); }
   .market-checkout { min-height: 200px; }
 }
+
+.anywears-checkout {
+  min-height: 100svh;
+  display: flex;
+  padding: max(1rem, env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1.5rem, env(safe-area-inset-left));
+}
+/* Equalise the hero's existing top and bottom space in market mode only. */
+.market-landing > div[aria-hidden] { display: none; }
+.market-landing > div:not([aria-hidden]) { padding-top: 1rem; padding-bottom: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* The static cobalt wordmark needs contrast on the digital card. */
+  .anywears-checkout picture img { filter: brightness(0) invert(1); }
+}
