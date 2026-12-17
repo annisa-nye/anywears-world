@@ -2,11 +2,13 @@ import Image from "next/image";
 import ViewportSection from "@/components/layout/ViewportSection";
 import StickySectionTitle from "@/components/layout/StickySectionTitle";
 
-export default function About() {
+export default function About({ compact = false }: { compact?: boolean }) {
   return (
     <ViewportSection
       id="about"
       labelledBy="about-heading"
+      fillRemaining={compact}
+      className={compact ? "market-about" : ""}
     >
       {/* Section heading */}
       <StickySectionTitle id="about-heading" title="about." as="h2" />

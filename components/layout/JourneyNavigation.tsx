@@ -23,11 +23,13 @@ export default function JourneyNavigation() {
 
     function updateActiveSection() {
       const landing = document.getElementById("landing");
+      const checkout = document.getElementById("market-checkout");
 
       // Hide journey circles while the Landing is visible.
       if (
         landing &&
-        landing.getBoundingClientRect().bottom > 0
+        (landing.getBoundingClientRect().bottom > 0 ||
+          (checkout !== null && checkout.getBoundingClientRect().bottom > HEADER_HEIGHT))
       ) {
         setActiveSection(null);
       
@@ -35,7 +37,7 @@ export default function JourneyNavigation() {
         const homeUrl =
           window.location.pathname + window.location.search;
       
-        if (window.location.hash) {
+        if (window.location.hash && window.location.hash !== "#market-checkout") {
           window.history.replaceState(
             window.history.state,
             "",

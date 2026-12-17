@@ -5,6 +5,7 @@ type ViewportSectionProps = {
   children: ReactNode;
   className?: string;
   labelledBy?: string;
+  fillRemaining?: boolean;
 };
 
 export default function ViewportSection({
@@ -12,6 +13,7 @@ export default function ViewportSection({
   children,
   className = "",
   labelledBy,
+  fillRemaining = false,
 }: ViewportSectionProps) {
   return (
     <section
@@ -19,7 +21,7 @@ export default function ViewportSection({
       aria-labelledby={labelledBy}
       className={`
         relative
-        flex h-svh
+        flex ${fillRemaining ? "flex-1" : "h-svh"}
         min-h-0 flex-col
         scroll-mt-0
         overflow-visible

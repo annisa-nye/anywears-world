@@ -19,14 +19,14 @@ function landingGifExists(): boolean {
   return fs.existsSync(absolutePath);
 }
 
-export default function Landing() {
+export default function Landing({ marketMode = false }: { marketMode?: boolean }) {
   const hasLandingGif = landingGifExists();
 
   return (
     <section
       id="landing"
       aria-labelledby="landing-title"
-      className="flex min-h-dvh flex-col bg-brand-blue text-brand-pink"
+      className={`flex flex-col bg-brand-blue text-brand-pink ${marketMode ? "min-h-[88svh] md:min-h-dvh" : "min-h-dvh"}`}
     >
       <h1 id="landing-title" className="sr-only">
         Anywears World
@@ -64,8 +64,8 @@ export default function Landing() {
       {/* Scroll to About */}
       <div className="flex shrink-0 justify-center px-6 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-4 sm:pb-10 sm:pt-6">
         <a
-          href="#about"
-          aria-label="Scroll down to About"
+          href={marketMode ? "#market-checkout" : "#about"}
+          aria-label={marketMode ? "Scroll down to checkout" : "Scroll down to About"}
           className="inline-flex h-12 w-12 items-center justify-center
             text-brand-pink transition-transform duration-300
             hover:translate-y-1

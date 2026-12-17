@@ -1,4 +1,6 @@
 import SiteHeader from "@/components/layout/SiteHeader";
+import { MARKET_MODE } from "@/lib/market/config";
+import MarketCheckout from "@/components/home/MarketCheckout";
 import Landing from "@/components/home/Landing";
 import About from "@/components/home/About";
 import ArchivePreview from "@/components/home/ArchivePreview";
@@ -11,8 +13,13 @@ export default function Home() {
       <SiteHeader showJourney />
 
       <main>
-        <Landing />
-        <About />
+        <Landing marketMode={MARKET_MODE} />
+        {MARKET_MODE ? (
+          <div className="market-about-viewport flex h-svh min-h-[40rem] flex-col bg-canvas">
+            <MarketCheckout />
+            <About compact />
+          </div>
+        ) : <About />}
         <SectionDivider page="II" />
         <ArchivePreview />
         <SectionDivider page="III"/>

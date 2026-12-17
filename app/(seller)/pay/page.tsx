@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { PayIdCopyProvider } from "@/components/market/PayIdCopyContext";
-import SellerPage from "@/components/market/SellerPage";
-import { sellers } from "@/lib/market/sellers";
+import { redirect } from "next/navigation";
+import { MARKET_MODE } from "@/lib/market/config";
+import AnywearsPayment from "@/components/market/AnywearsPayment";
+import { sellers, getPayId } from "@/lib/market/sellers";
 
 export const metadata: Metadata = {
   title: "Pay Anywears",
@@ -9,9 +10,6 @@ export const metadata: Metadata = {
 };
 
 export default function PayPage() {
-  return (
-    <PayIdCopyProvider>
-      <SellerPage seller={sellers.anywears} />
-    </PayIdCopyProvider>
-  );
+  if (!MARKET_MODE) redirect("/");
+  return <AnywearsPayment payId={getPayId(sellers.anywears.payment)} />;
 }

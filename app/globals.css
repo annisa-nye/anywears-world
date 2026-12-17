@@ -60,3 +60,26 @@ body {
 .seller-payment-summary::-webkit-details-marker {
   display: none;
 }
+
+/* The temporary insert and About share a viewport without changing other chapters.
+   Short screens may scroll rather than clipping text or shrinking touch targets. */
+.market-about [data-sticky-section-title] {
+  margin-top: 0;
+  height: 2rem;
+}
+
+.market-about figure {
+  height: 100%;
+}
+
+.market-about figure > div {
+  min-height: 0;
+  flex: 1;
+}
+
+.market-about figure img {
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
+}
