@@ -26,7 +26,7 @@ export default function Landing({ marketMode = false }: { marketMode?: boolean }
     <section
       id="landing"
       aria-labelledby="landing-title"
-      className={`flex flex-col bg-brand-blue text-brand-pink ${marketMode ? "min-h-[88svh] md:min-h-dvh" : "min-h-dvh"}`}
+      className={`flex flex-col bg-brand-blue text-brand-pink ${marketMode ? "market-landing" : "min-h-dvh"}`}
     >
       <h1 id="landing-title" className="sr-only">
         Anywears World
@@ -61,8 +61,8 @@ export default function Landing({ marketMode = false }: { marketMode?: boolean }
         </figure>
       </div>
 
-      {/* Scroll to About */}
-      <div className="flex shrink-0 justify-center px-6 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-4 sm:pb-10 sm:pt-6">
+      {/* Normal navigation is restored outside market mode. */}
+      {!marketMode && <div className="flex shrink-0 justify-center px-6 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-4 sm:pb-10 sm:pt-6">
         <a
           href={marketMode ? "#market-checkout" : "#about"}
           aria-label={marketMode ? "Scroll down to checkout" : "Scroll down to About"}
@@ -90,7 +90,7 @@ export default function Landing({ marketMode = false }: { marketMode?: boolean }
             <path d="m5 13 7 7 7-7" />
           </svg>
         </a>
-      </div>
+      </div>}
     </section>
   );
 }

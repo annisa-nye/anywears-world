@@ -83,3 +83,20 @@ body {
   object-fit: contain;
   object-position: right bottom;
 }
+
+.compact-payment {
+  padding: max(1.5rem, env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(1.5rem, env(safe-area-inset-left));
+}
+
+/* One small viewport; checkout grows instead of clipping enlarged text. */
+.market-first-viewport { min-height: 100svh; display: flex; flex-direction: column; }
+.market-landing { height: 66svh; min-height: 0; }
+.market-landing > div[aria-hidden] { flex-basis: 3rem; min-height: 3rem; }
+.market-landing figure, .market-landing figure img { max-height: 52svh; }
+.market-checkout { min-height: 34svh; display: flex; align-items: center; }
+.market-checkout > div { width: 100%; }
+@media (max-height: 600px) {
+  .market-landing { height: calc(100svh - 200px); }
+  .market-landing figure, .market-landing figure img { max-height: calc(100svh - 264px); }
+  .market-checkout { min-height: 200px; }
+}

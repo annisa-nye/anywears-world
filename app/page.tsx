@@ -13,13 +13,13 @@ export default function Home() {
       <SiteHeader showJourney />
 
       <main>
-        <Landing marketMode={MARKET_MODE} />
         {MARKET_MODE ? (
-          <div className="market-about-viewport flex h-svh min-h-[40rem] flex-col bg-canvas">
+          <div className="market-first-viewport">
+            <Landing marketMode />
             <MarketCheckout />
-            <About compact />
           </div>
-        ) : <About />}
+        ) : <Landing />}
+        <About />
         <SectionDivider page="II" />
         <ArchivePreview />
         <SectionDivider page="III"/>

@@ -2,20 +2,22 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import wordmark from "@/public/images/branding/logo.png";
-import flower from "@/public/images/branding/flower.png";
+import type { SellerConfig } from "@/lib/market/types";
 import { useClipboard } from "./useClipboard";
 
-const action = "inline-flex min-h-12 items-center justify-center bg-brand-blue px-6 py-3 text-canvas focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue";
-const link = "inline-flex min-h-11 items-center py-2 text-brand-blue underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4";
+const action = "inline-flex min-h-12 w-full items-center justify-center bg-brand-blue px-6 py-3 text-canvas focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue";
+const link = "inline-flex min-h-12 items-center py-2 text-brand-blue underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4";
 
-export default function AnywearsPayment({ payId }: { payId: { id: string; recipient: string } | null }) {
-  const { copy, status } = useClipboard();
+export default function AnywearsPayment({ payId, seller }: {
+  payId: { id: string; recipient: string } | null;
+  seller?: SellerConfig;
+}) {
+  const { copy, status, reset } = useClipboard();
   const [showDiscovery, setShowDiscovery] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const copyButton = useRef<HTMLButtonElement>(null);
-
   useEffect(() => {
     if (showDiscovery) heading.current?.focus();
   }, [showDiscovery]);
@@ -23,53 +25,59 @@ export default function AnywearsPayment({ payId }: { payId: { id: string; recipi
   async function handleCopy() {
     if (payId && await copy(payId.id)) setShowDiscovery(true);
   }
-
   function returnToDetails() {
+    reset();
     setShowDiscovery(false);
     requestAnimationFrame(() => copyButton.current?.focus());
   }
+  const links = seller?.links ?? [];
+  const depop = links.find(item => item.name.toLowerCase() === "depop")?.href ?? "https://www.depop.com/anywearshop/";
+  const colors = seller ? {
+    "--color-brand-blue": seller.theme.primary,
+    "--color-canvas": seller.theme.background,
+    "--color-charcoal": seller.theme.text,
+  } as CSSProperties : undefined;
 
   return (
-    <main className="min-h-dvh bg-canvas px-6 py-8 text-charcoal md:px-12 md:py-12">
-      <div className="mx-auto max-w-3xl">
-        <header className="mb-12 flex items-center justify-between gap-8">
-          <Image src={wordmark} alt="Anywears" className="h-auto w-52 max-w-[70%] md:w-72" sizes="(max-width: 767px) 208px, 288px" loading="eager" />
-          <Image src={flower} alt="" className="h-auto w-12 md:w-16" sizes="64px" />
-        </header>
+    <main style={colors} className="compact-payment min-h-svh bg-canvas text-base text-charcoal">
+      <div className="mx-auto max-w-md">
+        {!showDiscovery && <header className="mb-5 flex min-h-16 items-center justify-between gap-4">
+          <Image src={seller?.headingLogo?.image ?? wordmark} alt={seller?.name ?? "Anywears"} className="h-auto max-h-16 w-auto max-w-[140px] object-contain object-left" sizes="140px" loading="eager" />
+          <Link href="/" className={`${link} text-sm`}>← Home</Link>
+        </header>}
         {showDiscovery ? (
           <section className="market-reveal" aria-labelledby="copy-heading">
-            <p role="status" className="mb-6 inline-block bg-brand-pink px-3 py-1 text-sm text-brand-blue">PayID copied</p>
-            <h1 ref={heading} tabIndex={-1} id="copy-heading" className="text-5xl leading-tight tracking-tight text-brand-blue outline-none md:text-7xl">Good choice btw.</h1>
-            <p className="mt-6 max-w-lg leading-relaxed">Copying your PayID hasn’t completed your payment. Finish the transfer in your banking app, confirm the recipient and enter the agreed amount. Show your completed payment to the seller.</p>
-            <div className="my-10 text-xl leading-relaxed">
-              <p>An independent fashion archive.</p>
-              <p className="text-brand-blue">Sourced from anywhere.</p>
-              <p className="text-brand-blue">With love.</p>
-            </div>
-            <div className="flex flex-col items-start gap-3">
-              <Link href="/" className={action}>Explore Anywears World</Link>
-              <a href="https://www.depop.com/anywearshop/" className={link}>Follow @anywearshop on Depop</a>
-              <Link href="/intelligence" className={link}>Fashion insights :~)</Link>
-              <button type="button" onClick={returnToDetails} className={`${link} mt-4 text-sm`}>Return to payment details</button>
+            <button type="button" onClick={returnToDetails} className="mb-4 inline-flex min-h-12 items-center border border-brand-blue bg-transparent px-4 py-2 text-brand-blue focus-visible:outline-2 focus-visible:outline-offset-4">← back to PayID</button>
+            {!seller && <picture className="mb-4 block">
+              <source media="(prefers-reduced-motion: reduce)" srcSet="/images/branding/logo.png" />
+              <img src="/images/landing/landing-3.gif" alt="Anywears" className="mx-auto h-[clamp(5rem,16svh,9rem)] w-full object-contain" />
+            </picture>}
+            <p role="status" className="mb-4 inline-block bg-brand-pink px-3 py-1 text-sm text-brand-blue">PayID copied</p>
+            <h1 ref={heading} tabIndex={-1} id="copy-heading" className="text-[clamp(2rem,8vw,2.5rem)] leading-tight tracking-tight text-brand-blue outline-none">Good choice btw.</h1>
+            <p className="my-5 leading-relaxed">Complete your transfer in your banking app and show the payment to your seller.</p>
+            <Link href="/" className={action}>anywears.world ↗</Link>
+            <div className="mt-3 flex flex-col items-start">
+              <a href={depop} className={link}>Follow on Depop ↗</a>
             </div>
           </section>
         ) : (
           <section aria-labelledby="payment-heading">
-            <p className="mb-3 text-sm text-brand-blue">in person.</p>
-            <h1 id="payment-heading" className="text-4xl tracking-tight text-brand-blue md:text-6xl">found a keeper?</h1>
+            <h1 id="payment-heading" className="text-[clamp(2rem,8vw,2.5rem)] leading-tight tracking-tight text-brand-blue">found a keeper?</h1>
             {payId ? <>
-              <dl className="my-8 space-y-5">
-                <div><dt className="text-sm">PayID</dt><dd className="mt-1 select-text break-all text-3xl text-brand-blue md:text-4xl">{payId.id}</dd></div>
-                <div><dt className="text-sm">Registered recipient name</dt><dd className="mt-1 select-text break-words text-xl text-brand-blue">{payId.recipient}</dd></div>
+              <dl className="my-5 space-y-3">
+                <div><dt className="text-sm">PayID</dt><dd className="mt-1 select-text break-all text-2xl text-brand-blue">{payId.id}</dd></div>
+                <div><dt className="text-sm">Recipient</dt><dd className="mt-1 select-text break-words text-lg text-brand-blue">{payId.recipient}</dd></div>
               </dl>
-              <button ref={copyButton} type="button" disabled={status === "copying"} onClick={handleCopy} className={`${action} w-full disabled:opacity-60`}>{status === "copying" ? "Copying…" : "Copy PayID"}</button>
-              <p role="status" className="mt-3 text-sm">{status === "failed" && "Couldn’t copy automatically. Touch and hold or select the PayID above to copy it manually."}</p>
-              <p className="mt-6 max-w-lg leading-relaxed">Paste the PayID into your banking app, confirm the recipient and enter the agreed amount.</p>
-              <p className="mt-3 leading-relaxed">Show your completed payment to the seller.</p>
-            </> : <p className="my-8">Please ask your seller for payment details.</p>}
-            <Link href="/" className={`${link} mt-10 text-lg`}>Back to Anywears World ↗</Link>
+              <button ref={copyButton} type="button" disabled={status === "copying"} onClick={handleCopy} className={`${action} disabled:opacity-60`}>{status === "copying" ? "Copying…" : "Copy PayID"}</button>
+              <p role="status" className={status === "failed" ? "mt-3 text-sm" : "sr-only"}>{status === "failed" && "Couldn’t copy automatically. Touch and hold or select the PayID above to copy it manually."}</p>
+              <p className="mt-4 leading-relaxed">Paste into your banking app. Confirm the recipient and enter the agreed amount.</p>
+            </> : <p className="my-5">Please ask your seller for payment details.</p>}
           </section>
         )}
+        {seller && <nav aria-label={`${seller.name} online`} className="mt-4 flex flex-wrap gap-x-5">
+          {links.filter(item => !showDiscovery || item.name.toLowerCase() !== "depop").map(item => <a key={item.href} href={item.href} className={link}>{item.name} ↗</a>)}
+          {seller.email && <a href={`mailto:${seller.email}`} className={link}>Email ↗</a>}
+        </nav>}
       </div>
     </main>
   );

@@ -26,5 +26,10 @@ export function useClipboard(resetAfter?: number) {
     }
   }
 
-  return { copy, status };
+  function reset() {
+    clearTimeout(resetTimer.current);
+    setStatus("idle");
+  }
+
+  return { copy, status, reset };
 }
