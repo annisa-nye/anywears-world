@@ -33,18 +33,18 @@ export default function AnywearsCheckout({ payId, depopRating }: {
   return (
     <main className={`anywears-checkout text-base ${copied ? "bg-brand-blue text-white" : "bg-canvas text-brand-blue"}`}>
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col">
-        {copied ? <section className="market-reveal flex flex-1 flex-col" aria-labelledby="copied-title">
+        {copied ? <section className="market-reveal anywears-card flex flex-1 flex-col" aria-labelledby="copied-title">
           <button type="button" onClick={back} className="inline-flex min-h-12 self-start items-center py-2 text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-pink">← back to PayID</button>
-          <picture className="my-2 block">
+          <picture className="anywears-card-hero">
             <source media="(prefers-reduced-motion: reduce)" srcSet="/images/branding/logo.png" />
-            <img src="/images/landing/landing-3.gif" alt="Anywears" className="mx-auto h-[clamp(4rem,18svh,11rem)] w-full object-contain" />
+            <img src="/images/landing/landing-3.gif" alt="Anywears" className="anywears-card-logo" />
           </picture>
           <div>
             <p role="status" className="mb-3 inline-block bg-brand-pink px-3 py-1 text-xs text-brand-blue">PayID copied</p>
             <h1 ref={title} tabIndex={-1} id="copied-title" className="text-[clamp(2rem,8vw,2.5rem)] leading-tight tracking-tight outline-none">good choice btw.</h1>
             <p className="mt-3 leading-snug">Complete your transfer in your banking app and show your seller.</p>
           </div>
-          <nav aria-label="Anywears links" className="mt-auto pt-5">
+          <nav aria-label="Anywears links" className="anywears-card-contacts">
             {rows.map(row => <a key={row.label} href={row.href} className="grid min-h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 border-t border-white/25 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink">
               <span><span className="block text-base">{row.label}</span><span className="block break-words text-sm text-brand-pink">{row.detail}</span></span>
               <span aria-hidden="true" className="text-lg text-brand-pink">↗</span>

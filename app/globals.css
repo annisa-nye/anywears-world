@@ -114,3 +114,33 @@ body {
   /* The static cobalt wordmark needs contrast on the digital card. */
   .anywears-checkout picture img { filter: brightness(0) invert(1); }
 }
+
+/* Post-copy only: account for the original GIF's transparent canvas. */
+.anywears-card > button { flex-shrink: 0; }
+.anywears-card-hero {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(6rem, calc(55svh - 13.5rem), 21rem);
+  overflow: hidden;
+  position: relative;
+  margin-block: clamp(.5rem, 2svh, 1.25rem);
+}
+.anywears-card-logo {
+  position: absolute;
+  width: clamp(12rem, calc(60svh - 6rem), 18rem);
+  max-width: none;
+  height: auto;
+}
+.anywears-card-contacts {
+  margin-top: clamp(1.5rem, 5svh, 3rem);
+  padding-bottom: clamp(0rem, 2svh, 1rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  .anywears-card-logo { position: static; width: 11rem; }
+}
+
+@media (max-height: 600px) {
+  .anywears-card-logo { width: 9.5rem; }
+}
