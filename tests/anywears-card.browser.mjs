@@ -33,5 +33,5 @@ for(const [width,height] of [[320,568],[375,667],[390,844],[393,852],[430,932]])
   await page.getByRole('button',{name:'← back to PayID'}).click();await copy.waitFor();await copy.click();await page.getByRole('heading',{name:'good choice btw.'}).waitFor();
   console.log(`${width}×${height}: passed`);
 }
-for(const slug of ['natasha','vivian']){await page.goto('http://localhost:3141/market/'+slug);await page.getByRole('heading',{name:'found a keeper?'}).waitFor();assert.equal(await page.getByRole('heading',{name:'make it yours.'}).count(),0);}
+for(const slug of ['natasha','vivian']){await page.goto('http://localhost:3141/market/'+slug);await page.getByRole('heading',{name:slug === 'vivian' ? 'Archival Loves' : 'Affluence Archive'}).waitFor();assert.equal(await page.getByRole('heading',{name:'make it yours.'}).count(),0);}
 }finally{await browser.close();}
