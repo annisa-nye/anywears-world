@@ -126,5 +126,8 @@ export function getGuestSlugs() {
 export function getPayId({ payIdEnv, recipientEnv }: SellerConfig["payment"]) {
   const id = process.env[payIdEnv]?.trim();
   const recipient = process.env[recipientEnv]?.trim();
+  // Anywears public checkout must not publish a mobile-number PayID.
+  // Only publish an email-based PayID; guest seller settings are unchanged.
+  if (payIdEnv === "MARKET_ANYWEARS_PAY_ID" && id && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id)) return null;
   return id && recipient ? { id, recipient } : null;
 }
