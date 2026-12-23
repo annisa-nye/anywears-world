@@ -5,6 +5,7 @@ import Landing from "@/components/home/Landing";
 import About from "@/components/home/About";
 import ArchivePreview from "@/components/home/ArchivePreview";
 import BusinessCard from "@/components/home/BusinessCard";
+import IntelligenceIntroduction from "@/components/home/IntelligenceIntroduction";
 import SectionDivider from "@/components/layout/SectionDivider";
 
 export default function Home() {
@@ -22,6 +23,7 @@ export default function Home() {
         <About />
         <SectionDivider page="II" />
         <ArchivePreview />
+        <IntelligenceIntroduction />
         <SectionDivider page="III"/>
         <BusinessCard />
         <SectionDivider page="IV"/>
