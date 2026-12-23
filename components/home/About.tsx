@@ -77,7 +77,7 @@ export default function About({ compact = false }: { compact?: boolean }) {
           "
         >
           <p className="text-base font-normal leading-relaxed md:text-lg">
-            an independent archive of things found, worn and passed along.
+            an independent archive of things found, worn and passed along. Behind the pieces is a small business built on thoughtful sourcing, customer experience and curiosity about what makes secondhand fashion work.
           </p>
           
         </div>
