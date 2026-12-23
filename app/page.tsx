@@ -23,7 +23,7 @@ export default function Home() {
         <About />
         <SectionDivider page="II" />
         <ArchivePreview />
-        <IntelligenceIntroduction />
+        {!MARKET_MODE && <IntelligenceIntroduction />}
         <SectionDivider page="III"/>
         <BusinessCard />
         <SectionDivider page="IV"/>
