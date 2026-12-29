@@ -22,7 +22,7 @@ const allura = Allura({
 export const metadata: Metadata = {
   title: "anywears",
   description:
-    "An independent fashion archive, told through the World Wide Web.",
+    "An independent secondhand fashion archive, digital tools for sellers, and resale market research.",
   manifest: "/site.webmanifest",
 };
 

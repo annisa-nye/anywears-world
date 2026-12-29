@@ -110,12 +110,10 @@ export default function ArchivePreview() {
             shrink-0 flex-wrap items-baseline justify-end gap-x-5 gap-y-2 pb-1
           "
         >
-          <Link
-            href="/intelligence"
-            className="border-b border-current pb-1 text-sm text-brand-blue hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
-          >
-            Anywears Intelligence ↗
-          </Link>
+          <a href="https://www.depop.com/anywearshop/" target="_blank" rel="noreferrer"
+            className="border-b border-current pb-1 text-sm text-brand-blue hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue">
+            shop on depop ↗
+          </a>
           <Link
             href="/archive"
             className="

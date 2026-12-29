@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import Image from "next/image";
+import WorldLinks from "./WorldLinks";
 
 const LANDING_GIF_PATH = "/images/landing/landing-2.gif";
 
@@ -62,7 +63,9 @@ export default function Landing({ marketMode = false }: { marketMode?: boolean }
       </div>
 
       {/* Normal navigation is restored outside market mode. */}
-      {!marketMode && <div className="flex shrink-0 justify-center px-6 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-4 sm:pb-10 sm:pt-6">
+      {!marketMode && <div className="flex shrink-0 flex-col items-center gap-3 px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-2 sm:pb-7">
+        <p className="max-w-md text-center text-sm leading-relaxed">secondhand fashion, seller tools and a curious eye on the market.</p>
+        <WorldLinks light />
         <a
           href={marketMode ? "#market-checkout" : "#about"}
           aria-label={marketMode ? "Scroll down to checkout" : "Scroll down to About"}
