@@ -6,9 +6,10 @@ import { useEffect, useRef, useState } from "react";
 import flower from "@/public/images/branding/flower.png";
 import { useClipboard } from "./useClipboard";
 
-export default function AnywearsCheckout({ payId, depopRating }: {
+export default function AnywearsCheckout({ payId, depopRating, demo = false }: {
   payId: { id: string; recipient: string } | null;
   depopRating: number;
+  demo?: boolean;
 }) {
   const { copy, status, reset } = useClipboard();
   const [copied, setCopied] = useState(false);
@@ -40,9 +41,9 @@ export default function AnywearsCheckout({ payId, depopRating }: {
             <img src="/images/landing/landing-3.gif" alt="Anywears" className="anywears-card-logo" />
           </picture>
           <div>
-            <p role="status" className="mb-3 inline-block bg-brand-pink px-3 py-1 text-xs text-brand-blue">PayID copied</p>
+            <p role="status" className="mb-3 inline-block bg-brand-pink px-3 py-1 text-xs text-brand-blue">{demo ? "Demo PayID copied" : "PayID copied"}</p>
             <h1 ref={title} tabIndex={-1} id="copied-title" className="text-[clamp(2rem,8vw,2.5rem)] leading-tight tracking-tight outline-none">good choice btw.</h1>
-            <p className="mt-3 leading-snug">Complete your transfer in your banking app and show your seller.</p>
+            <p className="mt-3 leading-snug">{demo ? "This is a checkout preview. No payment is required." : "Complete your transfer in your banking app and show your seller."}</p>
           </div>
           <nav aria-label="Anywears links" className="anywears-card-contacts">
             {rows.map(row => <a key={row.label} href={row.href} className="grid min-h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 border-t border-white/25 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink">
@@ -59,12 +60,12 @@ export default function AnywearsCheckout({ payId, depopRating }: {
             <h1 id="payment-title" className="text-[clamp(2rem,8vw,2.5rem)] leading-tight tracking-tight">make it yours.</h1>
             {payId ? <>
               <dl className="my-6 space-y-4">
-                <div><dt className="text-sm">PayID</dt><dd className="mt-1 select-text break-all text-[clamp(1.5rem,7vw,2rem)]">{payId.id}</dd></div>
+                <div><dt className="text-sm">{demo ? "Example PayID" : "PayID"}</dt><dd className="mt-1 select-text break-all text-[clamp(1.5rem,7vw,2rem)]">{payId.id}</dd></div>
                 <div><dt className="text-sm">Recipient</dt><dd className="mt-1 select-text break-words text-lg">{payId.recipient}</dd></div>
               </dl>
               <button ref={copyButton} type="button" disabled={status === "copying"} onClick={copyPayId} className="flex min-h-12 w-full items-center justify-center bg-brand-blue px-6 py-3 text-canvas focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue disabled:opacity-60">{status === "copying" ? "Copying…" : "Copy PayID"}</button>
               <p role="status" className={status === "failed" ? "mt-3 text-sm" : "sr-only"}>{status === "failed" && "Couldn’t copy automatically. Touch and hold or select the PayID above to copy it manually."}</p>
-              <p className="mt-4 leading-relaxed">Paste into your banking app. Confirm the recipient and enter the agreed amount.</p>
+              <p className="mt-4 leading-relaxed">{demo ? "Demo only. Try copying the example PayID to preview the checkout experience. No payment is required." : "Paste into your banking app. Confirm the recipient and enter the agreed amount."}</p>
             </> : <p className="mt-6">Please ask your seller for payment details.</p>}
           </section>
         </>}
