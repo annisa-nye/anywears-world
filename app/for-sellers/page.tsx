@@ -30,7 +30,7 @@ export default function SellerStudioPage() {
             <h1 className="mt-5 max-w-3xl text-5xl leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">Your stall deserves a digital home.</h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed">Thoughtfully designed market pages and digital storefronts for vintage sellers, independent shops and market stallholders.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#example" className="inline-flex min-h-12 items-center bg-brand-pink px-5 py-3 text-brand-blue hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4">see an example ↘</a>
+              <Link href="/for-sellers/demo" className="inline-flex min-h-12 items-center bg-brand-pink px-5 py-3 text-brand-blue hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4">try the interactive checkout ↗</Link>
               <a href={enquiry("Anywears Studio — Pilot enquiry")} className="inline-flex min-h-12 items-center border border-brand-pink px-5 py-3 hover:bg-brand-pink/10 focus-visible:outline-2 focus-visible:outline-offset-4">enquire about a pilot ↗</a>
             </div>
           </div>
@@ -45,6 +45,7 @@ export default function SellerStudioPage() {
           <h2 className="text-4xl leading-tight tracking-tight text-brand-blue md:text-5xl">One scan.<br />Your entire shop.</h2>
           <p className="mt-5 max-w-md leading-relaxed">Give visitors a single place to find payment instructions, follow your brand and shop your collections long after a market ends.</p>
           <p className="mt-5 max-w-md text-sm leading-relaxed text-charcoal/75">Built from our own experience selling secondhand fashion at markets. The pilot is a managed setup, not a self-service payment processor.</p>
+          <Link href="/for-sellers/demo" className="mt-5 inline-flex min-h-12 items-center bg-brand-blue px-5 py-3 text-white hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue">try the Anywears demo ↗</Link>
         </div>
         <div className="mx-auto w-full max-w-[340px]">
           <div className="rounded-[2rem] border-[6px] border-brand-blue bg-white p-4 shadow-xl">
