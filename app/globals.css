@@ -144,3 +144,18 @@ body {
 @media (max-height: 600px) {
   .anywears-card-logo { width: 9.5rem; }
 }
+
+/* Keep the new world directory readable on compact screens and at larger zoom. */
+.world-about {
+  height: auto;
+  min-height: 100svh;
+}
+.world-about > div {
+  height: auto;
+  flex: 1;
+}
+@media (max-width: 767px) {
+  .world-about figure img {
+    max-height: 36svh;
+  }
+}

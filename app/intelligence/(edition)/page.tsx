@@ -31,6 +31,11 @@ export default function IntelligenceHome() {
           </li>
         ))}
       </ol>
+      <section className="mt-12 border-t border-brand-blue py-8">
+        <h2 className="text-2xl tracking-tight text-brand-blue">From research to everyday selling.</h2>
+        <p className="mt-3 max-w-xl leading-relaxed">Intelligence is our public research publication. For branded market pages and practical seller tools, visit Anywears Studio.</p>
+        <Link href="/for-sellers" className="mt-4 inline-flex min-h-11 items-center text-brand-blue underline underline-offset-4">explore studio ↗</Link>
+      </section>
     </>
   );
 }

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import ViewportSection from "@/components/layout/ViewportSection";
 import StickySectionTitle from "@/components/layout/StickySectionTitle";
 
@@ -8,7 +9,7 @@ export default function About({ compact = false }: { compact?: boolean }) {
       id="about"
       labelledBy="about-heading"
       fillRemaining={compact}
-      className={compact ? "market-about" : ""}
+      className={compact ? "market-about" : "world-about"}
     >
       {/* Section heading */}
       <StickySectionTitle id="about-heading" title="about." as="h2" />
@@ -79,7 +80,18 @@ export default function About({ compact = false }: { compact?: boolean }) {
           <p className="text-base font-normal leading-relaxed md:text-lg">
             an independent archive of things found, worn and passed along.
           </p>
-          
+          <nav aria-label="Our three worlds" className="divide-y divide-charcoal/15">
+            {[
+              { title: "archive.", href: "/archive", description: "Curated secondhand pieces and where to shop." },
+              { title: "studio.", href: "/for-sellers", description: "Market pages and digital tools for independent sellers." },
+              { title: "intelligence.", href: "/intelligence", description: "Fashion through resale data and research." },
+            ].map((world) => (
+              <Link key={world.href} href={world.href} className="flex items-start justify-between gap-3 py-3 text-brand-blue hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2">
+                <span><span className="block text-base">{world.title}</span><span className="block text-sm leading-snug text-charcoal/75">{world.description}</span></span>
+                <span aria-hidden="true">↗</span>
+              </Link>
+            ))}
+          </nav>
         </div>
       </div>
     </ViewportSection>
