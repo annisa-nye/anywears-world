@@ -4,19 +4,30 @@ Set `MARKET_MODE=true` in the deployment environment before building for an even
 Set `MARKET_MODE=false` (or remove it) after the event. The default is off.
 **Rebuild and redeploy after either change.** Locally, restart `next dev`.
 
-The shared switch lives in [config](lib/market/config.ts). It controls the homepage
-insert, landing arrow and mobile height, and the `/pay` redirect. No new chapter
-or journey dot is added. Scrolling remains normal document flow.
+The switch lives in [config](lib/market/config.ts). It controls the homepage
+checkout insert, landing arrow and mobile height. No new chapter or journey dot
+is added.
 
-Keep the existing `MARKET_ANYWEARS_PAY_ID` and `MARKET_ANYWEARS_RECIPIENT`
-deployment values unchanged. The payment page uses the same `getPayId` function
-as before; both values are required. Missing configuration shows an ask-the-seller
-message rather than invented payment details. Guest seller routes are unchanged.
+## Live payment versus demo
 
-Clipboard success reveals the discovery screen; it never confirms a payment.
-Clipboard failure leaves selectable payment details and manual-copy instructions.
-The return button restores focus to Copy PayID. Motion preferences are respected.
+- `/for-sellers/demo` is always an interactive Studio demo. It uses a reserved
+  fictional email address and never presents the actual configured PayID.
+- `/pay` displays the live Anywears payment instructions only when market mode
+  is on and both a valid email-based PayID and recipient are configured.
+  Otherwise, it shows the distinctly labelled non-payment demo.
+- The existing mobile-number PayID protection stays in place. Do not hardcode
+  a real PayID or recipient in the sample or screenshots.
+- Guest seller pages and their configuration are unchanged.
 
-Before an event, check the deployed homepage and `/pay` on a phone, verify the
-recipient in your banking app, and test the copy action. After disabling, verify
-direct `/pay` access redirects home.
+Before an event, set and independently verify the real email-based PayID and
+recipient using `MARKET_ANYWEARS_PAY_ID` and `MARKET_ANYWEARS_RECIPIENT`.
+Do not use the fictional demo address in a banking app. Rebuild and check
+`/pay` on a phone: it must show the actual verified details with no demo label.
+
+Clipboard success reveals the digital business card; it never confirms a
+payment. Clipboard failure leaves selectable payment details and manual-copy
+instructions. The return button restores focus to Copy PayID. Motion
+preferences are respected.
+
+When market mode is off, verify that `/pay` and `/for-sellers/demo` clearly
+display "demo · no payment". The seller demo remains shareable year-round.
