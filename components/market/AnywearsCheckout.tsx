@@ -83,10 +83,10 @@ export default function AnywearsCheckout({
               {rows.map((row, index) => (
                 <a key={row.label} href={row.href} className={s.directoryRow} style={{ "--row": index } as React.CSSProperties}>
                   <span><span className={s.rowLabel}>{row.label}</span><span className={s.rowDetail}>{row.detail}</span></span>
-                  <span className={s.rowArrow} aria-hidden="true">↗</span>
+                  <span className={s.rowArrow} aria-hidden="true" />
                 </a>
               ))}
-              {demo && <Link href="/for-sellers" className={s.studioLink}>want a page for your shop? explore studio ↗</Link>}
+              {demo && <Link href="/for-sellers" className={s.studioLink}>want a page for your shop? explore studio <span className={s.rowArrow} aria-hidden="true" /></Link>}
             </nav>
           </section>
         ) : (
@@ -131,7 +131,7 @@ export default function AnywearsCheckout({
                 <div className={s.unavailable}>
                   <h2>Payment details unavailable.</h2>
                   <p>Please ask your seller for verified payment details.</p>
-                  <Link href="/for-sellers/demo" className={s.studioLink}>see the checkout demo ↗</Link>
+                  <Link href="/for-sellers/demo" className={s.studioLink}>see the checkout demo <span className={s.rowArrow} aria-hidden="true" /></Link>
                 </div>
               )}
             </div>
