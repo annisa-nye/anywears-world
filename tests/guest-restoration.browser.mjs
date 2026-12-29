@@ -17,7 +17,7 @@ try {
   for (const [width, height] of [[320,568],[375,667],[390,844],[430,932]]) {
     await page.setViewportSize({width, height});
     for (const [slug, name, id, recipient] of [
-      ['anywears', 'make it yours.', '0400000000', 'Anywears fixture'],
+      ['anywears', 'make it yours.', '04XX XXX XXX', 'Anywears'],
       ['vivian', 'Archival Loves', '0000000001', 'Vivian fixture recipient'],
       ['natasha', 'Affluence Archive', '0000000002', 'Natasha fixture recipient'],
     ]) {
@@ -55,6 +55,7 @@ try {
         await page.getByRole('button', {name: 'Copied', exact: true}).click();
       } else {
         await page.getByRole('heading', {name: 'good choice btw.'}).waitFor();
+        assert.equal(await page.getByText('Demo PayID copied', {exact: true}).count(), 1);
         assert(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight));
       }
       await page.locator('.market-reveal').evaluateAll(es => Promise.all(es.flatMap(e => e.getAnimations().map(a => a.finished))));
