@@ -6,6 +6,7 @@ const JOURNEY_SECTIONS = [
   { id: "landing", label: "Home" },
   { id: "about", label: "About" },
   { id: "archive", label: "Archive" },
+  { id: "depop", label: "Depop" },
   { id: "contact", label: "Contact" },
 ] as const;
 
@@ -189,7 +190,7 @@ export default function JourneyNavigation() {
                 }
                 title={section.label}
                 className="
-                  flex h-10 w-9
+                  flex h-10 w-6 sm:w-9
                   items-center justify-center
                   focus-visible:outline
                   focus-visible:outline-2
@@ -215,7 +216,7 @@ export default function JourneyNavigation() {
               {index < JOURNEY_SECTIONS.length - 1 && (
                 <span
                   aria-hidden="true"
-                  className="h-px w-5 bg-charcoal/15"
+                  className="h-px w-2 bg-charcoal/15 sm:w-5"
                 />
               )}
             </div>
